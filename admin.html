@@ -1793,8 +1793,16 @@ $('openSocialComposer').onclick=()=>{const b=$('adminNav').querySelector('[data-
  </section>
 </div>
   
-<script src="assets/admin-ceo-studio.js?v=8" defer></script>
-<script src="assets/admin-talkback-studio.js?v=8" defer></script>
+<script>
+  ['assets/admin-ceo-studio.js', 'assets/admin-talkback-studio.js'].forEach(src => {
+    const s = document.createElement('script');
+    s.src = src + '?t=' + Date.now();
+    s.defer = true;
+    document.body.appendChild(s);
+  });
+</script>
+</body>
+</html>
 
 
 
