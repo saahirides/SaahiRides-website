@@ -6,19 +6,10 @@
   if (!document.getElementById('saahiCommonGridStyle')) {
     const style = document.createElement('style');
     style.id = 'saahiCommonGridStyle';
-    style.textContent = `
-      .common-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 14px !important;
-      }
-      @media (max-width: 900px) {
-        .common-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      }
-      @media (max-width: 600px) {
-        .common-grid { grid-template-columns: 1fr !important; }
-      }
-    `;
+    style.textContent =
+      '.common-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}' +
+      '@media(max-width:900px){.common-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}' +
+      '@media(max-width:600px){.common-grid{grid-template-columns:1fr!important}}';
     document.head.appendChild(style);
   }
 
@@ -27,17 +18,24 @@
     if (hubBar && !hubBar.querySelector('a[href="tariff-guide.html"]')) {
       hubBar.insertAdjacentHTML(
         'beforeend',
-        `<a href="tariff-guide.html" class="hub-pill">📋 Approved Tariff</a><a href="premium-privilege.html" class="hub-pill" style="border-color:#00F0FF;color:#00F0FF">👑 Premium Protocol</a><a href="pan-india-hub.html" class="hub-pill">🇮🇳 Pan-India Tiers</a>`
+        '<a href="tariff-guide.html" class="hub-pill">📋 Approved Tariff</a><a href="premium-privilege.html" class="hub-pill" style="border-color:#00F0FF;color:#00F0FF">👑 Premium Protocol</a><a href="pan-india-hub.html" class="hub-pill">🇮🇳 Pan-India Tiers</a>'
       );
     }
 
-    const openInfoModal = (id, icon, title, bodyHtml, borderColor = '#D4AF37') => {
+    const openInfoModal = function (id, icon, title, bodyHtml, borderColor) {
+      borderColor = borderColor || '#D4AF37';
       let m = document.getElementById(id);
       if (!m) {
         m = document.createElement('div');
         m.id = id;
         m.style.cssText = 'position:fixed;inset:0;background:rgba(3,8,23,.88);display:flex;align-items:center;justify-content:center;z-index:99999;padding:16px';
-        m.innerHTML = `<div style="max-width:460px;width:100%;background:#0b1c3d;border:2px solid ${borderColor};border-radius:16px;padding:24px;text-align:center;color:#fff"><div style="font-size:34px;margin-bottom:8px">${icon}</div><h3 style="margin:6px 0 8px;color:#FFE27A;font-size:21px">${title}</h3><p style="margin:0 0 16px;font-size:14px;color:#dbe4f4;line-height:1.55">${bodyHtml}</p><button type="button" onclick="document.getElementById('${id}').style.display='none'" style="padding:10px 22px;border-radius:9px;border:0;background:#D4AF37;color:#06122E;font-weight:900;cursor:pointer">Got It</button></div>`;
+        m.innerHTML =
+          '<div style="max-width:460px;width:100%;background:#0b1c3d;border:2px solid ' + borderColor + ';border-radius:16px;padding:24px;text-align:center;color:#fff">' +
+            '<div style="font-size:34px;margin-bottom:8px">' + icon + '</div>' +
+            '<h3 style="margin:6px 0 8px;color:#FFE27A;font-size:21px">' + title + '</h3>' +
+            '<p style="margin:0 0 16px;font-size:14px;color:#dbe4f4;line-height:1.55">' + bodyHtml + '</p>' +
+            '<button type="button" onclick="document.getElementById(\'' + id + '\').style.display=\'none\'" style="padding:10px 22px;border-radius:9px;border:0;background:#D4AF37;color:#06122E;font-weight:900;cursor:pointer">Got It</button>' +
+          '</div>';
         document.body.appendChild(m);
       } else {
         m.style.display = 'flex';
@@ -47,136 +45,124 @@
     const commonGrid = document.querySelector('.common-grid');
     if (commonGrid && !commonGrid.dataset.saahiNineCards) {
       commonGrid.dataset.saahiNineCards = 'true';
-      commonGrid.innerHTML = `
-        <a href="tariff-guide.html" class="common-card">
-          <h3>₹ Price Pages &amp; Subscriptions</h3>
-          <p>Central 30 km cumulative On-Demand slabs, Outstation tariffs &amp; 30-day Route-Lock plans.</p>
-        </a>
-        <a href="#saahiUniversalFleetSection" class="common-card" id="saahiCardVehicles">
-          <h3>🚗 Vehicle Categories</h3>
-          <p>Sawari (Bike Standard 110cc, Express 125cc, Super Fast 150cc, Scooty, EV, Auto, Cab), Rental &amp; Outstation lists.</p>
-        </a>
-        <a href="premium-privilege.html" class="common-card" style="border-color:#00F0FF">
-          <h3 style="color:#00F0FF">💎 Premium Pricing &amp; Privilege Card</h3>
-          <p>≤12-month-old luxury fleet (₹41–₹63/km), ₹10K 50/50 rolling card, 3-hr TAT &amp; downloadable Pilgrimage Pass.</p>
-        </a>
-        <a href="#garage-coming-soon" class="common-card" id="saahiCardGarage">
-          <h3>🔧 Central Garage Network</h3>
-          <p>Centralised vehicle inspection bays, EV diagnostic centers &amp; upcoming SaahiRides Garage Services.</p>
-        </a>
-        <a href="#saahiKnowHowCharter" class="common-card" id="saahiCardKnowHow">
-          <h3>🛠️ Vehicle Know-How &amp; General Repair</h3>
-          <p>Free Petrol vs. EV basics, safe DIY home checks, breakdown troubleshooting &amp; workshop safety guardrails.</p>
-        </a>
-        <a href="#automobile-courses" class="common-card" id="saahiCardCourses">
-          <h3>🎓 Automobile Engineering &amp; Vehicle Designing Courses</h3>
-          <p>Upskilling &amp; certification programs in automobile engineering, EV systems &amp; vehicle design for employees.</p>
-        </a>
-        <a href="hr.html" class="common-card">
-          <h3>📋 HR Policies &amp; Charter</h3>
-          <p>Brand Ambassador dignity, Zero-Tipping, 24-hour KYC validation, uniform charter &amp; state HR governance.</p>
-        </a>
-        <a href="pan-india-hub.html" class="common-card">
-          <h3>🗺️ Common Pilgrimage &amp; 20 Destinations</h3>
-          <p>Pan-India temple circuits, family combos &amp; 20 curated destinations across India.</p>
-        </a>
-        <a href="ceo-blog.html" class="common-card">
-          <h3>📰 CEO's Blogs &amp; State News</h3>
-          <p>Official leadership announcements, state-level rollouts, policy updates &amp; founder insights.</p>
-        </a>
-      `;
-      document.getElementById('saahiCardVehicles')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.getElementById('saahiUniversalFleetSection')?.scrollIntoView({ behavior: 'smooth' });
-      });
+      commonGrid.innerHTML =
+        '<a href="tariff-guide.html" class="common-card">' +
+          '<h3>₹ Price Pages &amp; Subscriptions</h3>' +
+          '<p>Central 30 km cumulative On-Demand slabs, Outstation tariffs &amp; 30-day Route-Lock plans.</p>' +
+        '</a>' +
+        '<a href="#saahiUniversalFleetSection" class="common-card" id="saahiCardVehicles">' +
+          '<h3>🚗 Vehicle Categories</h3>' +
+          '<p>Sawari (Bike Standard 110cc, Express 125cc, Super Fast 150cc, Scooty, EV, Auto, Cab), Rental &amp; Outstation lists.</p>' +
+        '</a>' +
+        '<a href="premium-privilege.html" class="common-card" style="border-color:#00F0FF">' +
+          '<h3 style="color:#00F0FF">💎 Premium Pricing &amp; Privilege Card</h3>' +
+          '<p>≤12-month-old luxury fleet (₹41–₹63/km), ₹10K 50/50 rolling card, 3-hr TAT &amp; downloadable Pilgrimage Pass.</p>' +
+        '</a>' +
+        '<a href="#garage-coming-soon" class="common-card" id="saahiCardGarage">' +
+          '<h3>🔧 Central Garage Network</h3>' +
+          '<p>Centralised vehicle inspection bays, EV diagnostic centers &amp; upcoming SaahiRides Garage Services.</p>' +
+        '</a>' +
+        '<a href="#saahiKnowHowCharter" class="common-card" id="saahiCardKnowHow">' +
+          '<h3>🛠️ Vehicle Know-How &amp; General Repair</h3>' +
+          '<p>Free Petrol vs. EV basics, safe DIY home checks, breakdown troubleshooting &amp; workshop safety guardrails.</p>' +
+        '</a>' +
+        '<a href="#automobile-courses" class="common-card" id="saahiCardCourses">' +
+          '<h3>🎓 Automobile Engineering &amp; Vehicle Designing Courses</h3>' +
+          '<p>Upskilling &amp; certification programs in automobile engineering, EV systems &amp; vehicle design for employees.</p>' +
+        '</a>' +
+        '<a href="hr.html" class="common-card">' +
+          '<h3>📋 HR Policies &amp; Charter</h3>' +
+          '<p>Brand Ambassador dignity, Zero-Tipping, 24-hour KYC validation, uniform charter &amp; state HR governance.</p>' +
+        '</a>' +
+        '<a href="pan-india-hub.html" class="common-card">' +
+          '<h3>🗺️ Common Pilgrimage &amp; 20 Destinations</h3>' +
+          '<p>Pan-India temple circuits, family combos &amp; 20 curated destinations across India.</p>' +
+        '</a>' +
+        '<a href="ceo-blog.html" class="common-card">' +
+          '<h3>📰 CEO\'s Blogs &amp; State News</h3>' +
+          '<p>Official leadership announcements, state-level rollouts, policy updates &amp; founder insights.</p>' +
+        '</a>';
 
-      document.getElementById('saahiCardGarage')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        openInfoModal(
-          'saahiGarageModal',
-          '🔧',
-          'SaahiRides Central Garage Network — Coming Soon!',
-          'Centralised vehicle inspection bays, EV diagnostic centers &amp; partner service hubs launching shortly across Telangana, Andhra Pradesh &amp; Karnataka.'
-        );
-      });
+      const cardVehicles = document.getElementById('saahiCardVehicles');
+      if (cardVehicles) {
+        cardVehicles.addEventListener('click', function (e) {
+          e.preventDefault();
+          const sec = document.getElementById('saahiUniversalFleetSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
 
-      document.getElementById('saahiCardKnowHow')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.getElementById('saahiKnowHowCharter')?.scrollIntoView({ behavior: 'smooth' });
-      });
+      const cardGarage = document.getElementById('saahiCardGarage');
+      if (cardGarage) {
+        cardGarage.addEventListener('click', function (e) {
+          e.preventDefault();
+          openInfoModal(
+            'saahiGarageModal',
+            '🔧',
+            'SaahiRides Central Garage Network — Coming Soon!',
+            'Centralised vehicle inspection bays, EV diagnostic centers &amp; partner service hubs launching shortly across Telangana, Andhra Pradesh &amp; Karnataka.'
+          );
+        });
+      }
 
-      document.getElementById('saahiCardCourses')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        openInfoModal(
-          'saahiCoursesModal',
-          '🎓',
-          'Automobile Engineering &amp; Vehicle Designing Courses',
-          'Structured employee &amp; partner upskilling programs covering IC &amp; EV powertrains, chassis ergonomics, CAD vehicle designing, and certified diagnostics.',
-          '#00F0FF'
-        );
-      });
+      const cardKnowHow = document.getElementById('saahiCardKnowHow');
+      if (cardKnowHow) {
+        cardKnowHow.addEventListener('click', function (e) {
+          e.preventDefault();
+          const sec = document.getElementById('saahiKnowHowCharter');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      const cardCourses = document.getElementById('saahiCardCourses');
+      if (cardCourses) {
+        cardCourses.addEventListener('click', function (e) {
+          e.preventDefault();
+          openInfoModal(
+            'saahiCoursesModal',
+            '🎓',
+            'Automobile Engineering &amp; Vehicle Designing Courses',
+            'Structured employee &amp; partner upskilling programs covering IC &amp; EV powertrains, chassis ergonomics, CAD vehicle designing, and certified diagnostics.',
+            '#00F0FF'
+          );
+        });
+      }
     }
   }
 
   if (document.getElementById('saahiUniversalFleetSection')) return;
 
   const VEHICLES_20 = [
-    ['bike', 'Bike Standard', '₹10 / km', 'Hero Splendor Plus / Bajaj Platina 100 / TVS Sport', '100cc–110cc everyday commuter bike for zero-surge solo rides.', 'bike-std', 'tariff-guide.html', '🏍️', '#FFE27A', ['bike-std', 'splendor', 'platina', 'sport', 'bike1']],
-    ['bike', 'Bike Express', '₹12 / km', 'Honda Shine 125 / Bajaj Pulsar 125 / TVS Raider 125', '125cc nimble city express bike for faster office hops.', 'bike-express', 'tariff-guide.html', '🏍️', '#FFE27A', ['bike-express', 'shine', 'pulsar-125', 'raider', 'bike2']],
-    ['bike', 'Bike Super Fast', '₹13 / km', 'Bajaj Pulsar NS160 / TVS Apache RTR 160 / Yamaha FZ-S', '150cc–160cc priority-dispatch commuter motorcycle.', 'bike-superfast', 'tariff-guide.html', '🏍️', '#FFE27A', ['bike-superfast', 'ns160', 'apache', 'fz', 'bike3']],
-    ['scooty', 'Scooty Standard', '₹12 / km', 'TVS Scooty Pep+ / Hero Pleasure+ / Honda Dio', 'Lightweight 110cc gearless scooter for effortless neighborhood rides.', 'scooty-std', 'tariff-guide.html', '🛵', '#FFE27A', ['scooty-std', 'pep', 'pleasure', 'dio', 'scooty1']],
-    ['scooty', 'Scooty Express', '₹13.50 / km', 'Honda Activa 6G / TVS Jupiter 110', 'Flat-footboard family scooter with front bag hook space.', 'scooty-express', 'tariff-guide.html', '🛵', '#FFE27A', ['scooty-express', 'activa', 'jupiter', 'scooty2']],
-    ['scooty', 'Scooty Super Fast', '₹15 / km', 'Suzuki Access 125 / TVS Ntorq 125 / Yamaha RayZR 125', '125cc high-pickup gearless scooter for brisk urban travel.', 'scooty-superfast', 'tariff-guide.html', '🛵', '#FFE27A', ['scooty-superfast', 'access', 'ntorq', 'rayzr', 'scooty3']],
-    ['scooty', 'Scooty EV (100% Electric)', '₹16 / km', 'Ather 450X / TVS iQube / Ola S1 Pro (Green Plate)', 'Whisper-quiet battery scooter with zero tailpipe smoke & zero vibration.', 'scooty-ev', 'tariff-guide.html', '⚡🛵', '#6ee7b7', ['scooty-ev', 'ather', 'iqube', 'ola', 'ev-scooty']],
-    ['auto', 'Auto Standard', '₹16.50 / km', 'Bajaj RE Compact / Piaggio Ape City', 'Classic 3-seater city & market auto with zero surge pricing.', 'auto-std', 'tariff-guide.html', '🛺', '#FFE27A', ['auto-std', 'bajaj-re', 'ape-city', 'auto1']],
-    ['auto', 'Auto Express', '₹17.50 / km', 'Bajaj Maxima Z / TVS King Deluxe', 'Wide-cabin 3-passenger commuter auto for comfortable family hops.', 'auto-express', 'tariff-guide.html', '🛺', '#FFE27A', ['auto-express', 'maxima', 'tvs-king', 'auto2']],
-    ['auto', 'Auto Super Fast', '₹19 / km', 'Bajaj RE Optima / Piaggio Ape Xtra', 'Priority-dispatch 3-wheeler for quick station & office transfers.', 'auto-superfast', 'tariff-guide.html', '🛺', '#FFE27A', ['auto-superfast', 'optima', 'ape-xtra', 'auto3']],
-    ['auto', 'Electric Auto (100% EV)', '₹19 / km', 'Mahindra Treo / Piaggio Ape E-City (Green Plate)', 'Zero-smoke, low-noise battery e-Auto for smooth, jerk-free rides.', 'e-auto', 'tariff-guide.html', '⚡🛺', '#6ee7b7', ['e-auto', 'treo', 'e-city', 'electric-auto', 'ev-auto']],
-    ['cab', 'Non-AC City Cab', '₹19.50 – ₹22 / km', 'Maruti WagonR Tour / Tata Tiago / Hyundai Santro', 'Weather-sealed 4-door hatchback cab (Std ₹19.50 | Exp ₹21 | Super Fast ₹22/km).', 'cab-nonac', 'tariff-guide.html', '🚖', '#FFE27A', ['cab-nonac', 'wagonr', 'tiago', 'santro', 'non-ac']],
-    ['cab', 'AC City Cab', '₹22.50 – ₹25 / km', 'Maruti Dzire Tour / Hyundai Aura / Honda Amaze', 'Climate-controlled 4-door AC sedan cab (Std ₹22.50 | Exp ₹24 | Super Fast ₹25/km).', 'cab-ac', 'tariff-guide.html', '❄️🚖', '#FFE27A', ['cab-ac', 'dzire-tour', 'aura', 'amaze', 'ac-cab']],
-     ['outstation', 'Outstation Sedan', '₹16/km Round | ₹18/km 1-Way', 'Toyota Etios / Maruti Suzuki Dzire', 'All-inclusive highway sedan (300 km both ways / 350 km single way min, +5% GST).', 'outstation-sedan', 'tariff-guide.html', '🛣️🚗', '#FFE27A', ['outstation-sedan', 'etios', 'dzire', 'sedan']],
-    ['outstation', 'Outstation SUV / Ertiga', '₹20/km Round | ₹22/km 1-Way', 'Maruti Suzuki Ertiga / Kia Carens', '6–7 seater family & temple-circuit MUV (toll, parking, fuel & driver bata included).', 'outstation-suv', 'tariff-guide.html', '🚙', '#FFE27A', ['outstation-suv', 'ertiga', 'carens', 'suv']],
-    ['outstation', 'Outstation Innova / Crysta', '₹24/km Round | ₹25/km 1-Way', 'Toyota Innova Crysta', 'Captain-seat long-distance highway MUV (Hyderabad garage-to-garage all-inclusive).', 'outstation-innova', 'tariff-guide.html', '🚐', '#FFE27A', ['outstation-innova', 'innova', 'crysta']],
-    ['premium', 'Premium Executive Sedan (≤12-Mo)', '₹63 / km', 'Toyota Camry Hybrid / Skoda Superb / C-Class / 3 Series', 'Strictly ≤12-month-old luxury sedan for C-Suite, Govt/PSU & VIP airport protocol (3-hr TAT).', 'premium-sedan', 'premium-privilege.html', '👑🚘', '#00F0FF', ['premium-sedan', 'camry', 'superb', 'c-class', 'mercedes', 'bmw']],
-    ['premium', 'Premium Luxury MPV / SUV (≤12-Mo)', '₹48 / km', 'Toyota Innova Hycross ZX / Fortuner / Kia Carnival', 'Strictly ≤12-month-old executive MPV/SUV for corporate delegations (3-hr TAT; night ₹200/hr).', 'premium-mpv', 'premium-privilege.html', '👑🚙', '#00F0FF', ['premium-mpv', 'hycross', 'fortuner', 'carnival']],
-    ['premium', 'Executive Group Van (≤12-Mo)', '₹41 / km', 'Force Urbania (10–17 Seater) / Executive Traveller', 'High-roof ≤12-month-old executive shuttle for board offsites & group airport arrivals.', 'premium-van', 'premium-privilege.html', '👑🚐', '#00F0FF', ['premium-van', 'urbania', 'traveller', 'tempo']],
-    ['premium', 'Luxury Caravan (Special Request)', 'Separate Bespoke Billing', 'Force Urbania Luxury Motorhome / Custom Overland Caravan', 'Available on special request with ≥1-month advance notice under separate bespoke billing.', 'luxury-caravan', 'premium-privilege.html', '🏕️👑', '#00F0FF', ['luxury-caravan', 'caravan', 'motorhome']]
+    ['bike', 'Bike Standard (110cc)', '₹10 / km', 'Hero Splendor Plus / Bajaj Platina 100 / TVS Sport', '100cc–110cc everyday commuter bike for zero-surge solo rides.', 'bike-std', 'tariff-guide.html', '🏍️', '#FFE27A', 'assets/IMG-20261127-WA8425.jpg'],
+    ['bike', 'Bike Express (125cc)', '₹12 / km', 'Honda Shine 125 / Bajaj Pulsar 125 / TVS Raider 125', '125cc nimble city express bike for faster office hops.', 'bike-express', 'tariff-guide.html', '🏍️', '#FFE27A', 'assets/IMG-20261127-WA6073.jpg'],
+    ['bike', 'Bike Super Fast (150cc)', '₹13 / km', 'Bajaj Pulsar NS160 / TVS Apache RTR 160 / Yamaha FZ-S', '150cc–160cc priority-dispatch commuter motorcycle.', 'bike-superfast', 'tariff-guide.html', '🏍️', '#FFE27A', 'assets/IMG-20261127-WA6197.jpg'],
+    ['scooty', 'Scooty Standard', '₹12 / km', 'TVS Scooty Pep+ / Hero Pleasure+ / Honda Dio', 'Lightweight 110cc gearless scooter for effortless neighborhood rides.', 'scooty-std', 'tariff-guide.html', '🛵', '#FFE27A', 'assets/IMG-20261127-WA3819.jpg'],
+    ['scooty', 'Scooty Express', '₹13.50 / km', 'Honda Activa 6G / TVS Jupiter 110', 'Flat-footboard family scooter with front bag hook space.', 'scooty-express', 'tariff-guide.html', '🛵', '#FFE27A', 'assets/IMG-20261127-WA6669.jpg'],
+    ['scooty', 'Scooty Super Fast', '₹15 / km', 'Suzuki Access 125 / TVS Ntorq 125 / Yamaha RayZR 125', '125cc high-pickup gearless scooter for brisk urban travel.', 'scooty-superfast', 'tariff-guide.html', '🛵', '#FFE27A', 'assets/IMG-20261127-WA2851.jpg'],
+    ['scooty', 'Scooty EV (100% Electric)', '₹16 / km', 'Ather 450X / TVS iQube / Ola S1 Pro (Green Plate)', 'Whisper-quiet battery scooter with zero tailpipe smoke & zero vibration.', 'scooty-ev', 'tariff-guide.html', '⚡🛵', '#6ee7b7', 'assets/IMG-20261127-WA4036.jpg'],
+    ['auto', 'Auto Standard', '₹16.50 / km', 'Bajaj RE Compact / Piaggio Ape City', 'Classic 3-seater city & market auto with zero surge pricing.', 'auto-std', 'tariff-guide.html', '🛺', '#FFE27A', 'assets/IMG-20261127-WA2911.jpg'],
+    ['auto', 'Auto Express', '₹17.50 / km', 'Bajaj Maxima Z / TVS King Deluxe', 'Wide-cabin 3-passenger commuter auto for comfortable family hops.', 'auto-express', 'tariff-guide.html', '🛺', '#FFE27A', 'assets/IMG-20261127-WA9233.jpg'],
+    ['auto', 'Auto Super Fast', '₹19 / km', 'Bajaj RE Optima / Piaggio Ape Xtra', 'Priority-dispatch 3-wheeler for quick station & office transfers.', 'auto-superfast', 'tariff-guide.html', '🛺', '#FFE27A', 'assets/IMG-20261127-WA4828.jpg'],
+
+        ['auto', 'Electric Auto (100% EV)', '₹19 / km', 'Mahindra Treo / Piaggio Ape E-City (Green Plate)', 'Zero-smoke, low-noise battery e-Auto for smooth, jerk-free rides.', 'e-auto', 'tariff-guide.html', '⚡🛺', '#6ee7b7', 'assets/IMG-20261127-WA6066.jpg'],
+    ['cab', 'Non-AC City Cab', '₹19.50 – ₹22 / km', 'Maruti WagonR Tour / Tata Tiago / Hyundai Santro', 'Weather-sealed 4-door hatchback cab (Std ₹19.50 | Exp ₹21 | Super Fast ₹22/km).', 'cab-nonac', 'tariff-guide.html', '🚖', '#FFE27A', 'assets/IMG-20261127-WA7266.jpg'],
+    ['cab', 'AC City Cab', '₹22.50 – ₹25 / km', 'Maruti Dzire Tour / Hyundai Aura / Honda Amaze', 'Climate-controlled 4-door AC sedan cab (Std ₹22.50 | Exp ₹24 | Super Fast ₹25/km).', 'cab-ac', 'tariff-guide.html', '❄️🚖', '#FFE27A', 'assets/IMG-20261127-WA5662.jpg'],
+    ['outstation', 'Outstation Sedan', '₹16/km Round | ₹18/km 1-Way', 'Toyota Etios / Maruti Suzuki Dzire', 'All-inclusive highway sedan (300 km both ways / 350 km single way min, +5% GST).', 'outstation-sedan', 'tariff-guide.html', '🛣️🚗', '#FFE27A', 'assets/IMG-20261127-WA1756.jpg'],
+    ['outstation', 'Outstation SUV / Ertiga', '₹20/km Round | ₹22/km 1-Way', 'Maruti Suzuki Ertiga / Kia Carens', '6–7 seater family & temple-circuit MUV (toll, parking, fuel & driver bata included).', 'outstation-suv', 'tariff-guide.html', '🚙', '#FFE27A', 'assets/IMG-20261127-WA9932.jpg'],
+    ['outstation', 'Outstation Innova / Crysta', '₹24/km Round | ₹25/km 1-Way', 'Toyota Innova Crysta', 'Captain-seat long-distance highway MUV (Hyderabad garage-to-garage all-inclusive).', 'outstation-innova', 'tariff-guide.html', '🚐', '#FFE27A', 'assets/IMG-20261127-WA5536.jpg'],
+    ['premium', 'Premium Executive Sedan (≤12-Mo)', '₹63 / km', 'Toyota Camry Hybrid / Skoda Superb / C-Class / 3 Series', 'Strictly ≤12-month-old luxury sedan for C-Suite, Govt/PSU & VIP airport protocol (3-hr TAT).', 'premium-sedan', 'premium-privilege.html', '👑🚘', '#00F0FF', 'assets/IMG-20261127-WA4906.jpg'],
+    ['premium', 'Premium Luxury MPV / SUV (≤12-Mo)', '₹48 / km', 'Toyota Innova Hycross ZX / Fortuner / Kia Carnival', 'Strictly ≤12-month-old executive MPV/SUV for corporate delegations (3-hr TAT; night ₹200/hr).', 'premium-mpv', 'premium-privilege.html', '👑🚙', '#00F0FF', 'assets/IMG-20261127-WA2957.jpg'],
+    ['premium', 'Executive Group Van (≤12-Mo)', '₹41 / km', 'Force Urbania (10–17 Seater) / Executive Traveller', 'High-roof ≤12-month-old executive shuttle for board offsites & group airport arrivals.', 'premium-van', 'premium-privilege.html', '👑🚐', '#00F0FF', 'assets/IMG-20261127-WA6234.jpg'],
+    ['premium', 'Luxury Caravan (Special Request)', 'Separate Bespoke Billing', 'Force Urbania Luxury Motorhome / Custom Overland Caravan', 'Available on special request with ≥1-month advance notice under separate bespoke billing.', 'luxury-caravan', 'premium-privilege.html', '🏕️👑', '#00F0FF', 'assets/IMG-20261127-WA5980.jpg']
   ];
 
-  const existingImgs = Array.from(document.querySelectorAll('img')).map(i => i.getAttribute('src') || '').filter(Boolean);
-  const getInitialVehicleImg = (slug, aliases) => {
-    for (const alias of aliases || []) {
-      const match = existingImgs.find(src => src.toLowerCase().includes(alias.toLowerCase()));
-      if (match) return match;
-    }
-    return 'assets/' + slug + '.png';
-  };
-
-  window.saahiRetryVehicleImg = function (imgEl, slug) {
-    const step = parseInt(imgEl.dataset.retry || '0', 10);
-    const exts = ['jpg', 'jpeg', 'webp'];
-    if (step < exts.length) {
-      imgEl.dataset.retry = String(step + 1);
-      imgEl.src = 'assets/' + slug + '.' + exts[step];
-    } else {
-      imgEl.style.display = 'none';
-      if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
-    }
-  };
-
-  const fleetSection = document.createElement('section');
-  fleetSection.id = 'saahiUniversalFleetSection';
-  fleetSection.className = 'panel';
-  fleetSection.style.cssText = 'background:#071931;border:1.5px solid rgba(212,175,55,.48);border-radius:16px;padding:24px;margin:' + (isHome ? '18px 0' : '20px 24px');
-
   const cardsHtml = VEHICLES_20.map(function (v) {
-    const cat = v[0], title = v[1], rate = v[2], models = v[3], desc = v[4], slug = v[5], link = v[6], emoji = v[7], badgeCol = v[8], aliases = v[9];
-    const imgSrc = getInitialVehicleImg(slug, aliases);
+    const cat = v[0], title = v[1], rate = v[2], models = v[3], desc = v[4], slug = v[5], link = v[6], emoji = v[7], badgeCol = v[8], imgPath = v[9];
     return '<a href="' + link + '" data-vcat="' + cat + '" data-slug="' + slug + '" style="text-decoration:none;background:#0b1c3d;border:1px solid rgba(212,175,55,.38);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between">' +
       '<div>' +
         '<span style="font-size:10.5px;font-weight:900;color:' + badgeCol + ';text-transform:uppercase;display:block;margin-bottom:6px">' + cat.toUpperCase() + ' TIER</span>' +
-        '<div style="background:linear-gradient(135deg,#06122E,#132b53);border-radius:10px;overflow:hidden;height:125px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.22)">' +
-          '<img src="' + imgSrc + '" alt="' + title + '" onerror="window.saahiRetryVehicleImg(this,\'' + slug + '\')" style="width:100%;height:100%;object-fit:cover">' +
+        '<div style="background:linear-gradient(135deg,#06122E,#132b53);border-radius:10px;overflow:hidden;height:140px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,240,255,.22)">' +
+          '<img src="' + imgPath + '" alt="' + title + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'" style="width:100%;height:100%;object-fit:cover">' +
           '<div style="display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px">' +
             '<span style="font-size:38px;line-height:1">' + emoji + '</span>' +
             '<span style="font-size:10px;color:#00F0FF;font-weight:800">TAP FOR FARE &amp; BOOKING →</span>' +
@@ -189,6 +175,11 @@
       '</div>' +
     '</a>';
   }).join('');
+
+  const fleetSection = document.createElement('section');
+  fleetSection.id = 'saahiUniversalFleetSection';
+  fleetSection.className = 'panel';
+  fleetSection.style.cssText = 'background:#071931;border:1.5px solid rgba(212,175,55,.48);border-radius:16px;padding:24px;margin:' + (isHome ? '18px 0' : '20px 24px');
   fleetSection.innerHTML =
     '<div style="text-align:center;max-width:900px;margin:0 auto">' +
       '<h2 style="margin:0 0 6px;color:#FFE27A">SaahiRides Complete 20-Model Vehicle List &amp; EV vs. Petrol Guide</h2>' +
@@ -223,7 +214,7 @@
       '<section class="panel" style="background:#071931;border:1.5px solid rgba(0,240,255,.42);border-radius:16px;padding:24px;margin:20px 24px">' +
         '<h2 style="text-align:center;margin:0 0 14px;color:#00F0FF">🤝 SaahiRides Driver Pillars &amp; Brand Ambassador Charter</h2>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">' +
-      '<article style="background:#0b1c3d;border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px;color:#00F0FF;font-size:16px">💼 75% Partner Split &amp; ₹0 Joining Fee</h3><p style="margin:0;font-size:14px;color:#dbe4f4">Drivers retain <strong>75% fare share</strong> with <strong>₹0 joining fee</strong> and steady daily commuter rides through Route-Lock subscriptions.</p></article>' +
+          '<article style="background:#0b1c3d;border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px;color:#00F0FF;font-size:16px">💼 75% Partner Split &amp; ₹0 Joining Fee</h3><p style="margin:0;font-size:14px;color:#dbe4f4">Drivers retain <strong>75% fare share</strong> with <strong>₹0 joining fee</strong> and steady daily commuter rides through Route-Lock subscriptions.</p></article>' +
           '<article style="background:#0b1c3d;border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px;color:#00F0FF;font-size:16px">🎖️ Brand Ambassador Dignity &amp; Zero-Tipping</h3><p style="margin:0;font-size:14px;color:#dbe4f4">Treat every SaahiRides partner with full dignity. Tipping is not expected; misconduct or harassment is strictly unacceptable.</p></article>' +
           '<article style="background:#0b1c3d;border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px;color:#00F0FF;font-size:16px">🛡️ 24-Hour KYC &amp; Zero-Argument Helpline</h3><p style="margin:0;font-size:14px;color:#dbe4f4">Fast <strong>24-hour KYC/DL/RC verification</strong>, official T-shirt charter, and instant mediation at <strong>+91 93479 46026</strong>.</p></article>' +
           '<article style="background:#0b1c3d;border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:18px"><h3 style="margin:0 0 6px;color:#00F0FF;font-size:16px">🎓 Central Garage &amp; Engineering Upskilling</h3><p style="margin:0;font-size:14px;color:#dbe4f4">Access to Central Garage inspections, general repair guides, and employee courses in <strong>Automobile Engineering &amp; Vehicle Designing</strong>.</p></article>' +
