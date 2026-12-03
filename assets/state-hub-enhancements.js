@@ -2,20 +2,53 @@
   const isHome = /(^|\/)(index\.html)?$/i.test(window.location.pathname);
   const rootEl = document.querySelector('.container') || document.querySelector('main');
   if (!rootEl) return;
-  if (!document.getElementById('saahiCorporateBrandHeader')) {
+    if (!document.getElementById('saahiCorporateBrandHeader')) {
     const pathLower = window.location.pathname.toLowerCase();
     let stateLabel = 'Telangana, Andhra Pradesh & Karnataka Operations';
     if (pathLower.includes('andhra')) stateLabel = 'Andhra Pradesh State Operations';
     else if (pathLower.includes('telangana')) stateLabel = 'Telangana State Operations';
     else if (pathLower.includes('karnataka')) stateLabel = 'Karnataka State Operations';
 
+    // 1. Update small navbar logo to the new matte blue eagle & hide old white-box bird
     document.querySelectorAll('img').forEach(function (img) {
       const s = (img.getAttribute('src') || '').toLowerCase();
       if ((s.includes('eagle') || s.includes('bird') || s.includes('logo')) && !s.includes('saahi-eagle-logo')) {
-        const box = img.closest('div');
-        if (box && box.offsetHeight > 120 && box.offsetHeight < 450) box.style.display = 'none';
+        if (img.offsetHeight <= 70) {
+          img.src = 'assets/saahi-eagle-logo.png';
+          img.style.borderRadius = '50%';
+          img.style.border = '1.5px solid #D4AF37';
+        } else {
+          const box = img.closest('div');
+          if (box && box.offsetHeight > 120 && box.offsetHeight < 450) box.style.display = 'none';
+        }
       }
     });
+
+    // 2. Replace duplicate hero heading directly with the unified Matte Blue Eagle Brand Lockup
+    const heroH1 = Array.from(document.querySelectorAll('h1')).find(function (h) {
+      return (h.textContent || '').toLowerCase().includes('saahirides');
+    });
+    const heroContainer = heroH1 ? heroH1.parentElement : null;
+
+    if (heroContainer) {
+      const oldSub = heroContainer.querySelector('p');
+      if (oldSub) oldSub.style.display = 'none';
+
+      const brandLockup = document.createElement('div');
+      brandLockup.id = 'saahiCorporateBrandHeader';
+      brandLockup.style.cssText = 'display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0 16px';
+      brandLockup.innerHTML =
+        '<img src="assets/saahi-eagle-logo.png" alt="SaahiRides Transit Pvt. Ltd." style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2.5px solid #D4AF37;background:#06122E;flex-shrink:0;box-shadow:0 4px 18px rgba(0,240,255,.18)">' +
+        '<div style="display:flex;flex-direction:column;gap:5px">' +
+          '<div style="font-size:28px;font-weight:900;color:#FFE27A;line-height:1.15;letter-spacing:.3px">SaahiRides Transit Pvt. Ltd.</div>' +
+          '<div style="font-size:15.5px;font-weight:800;color:#00F0FF">SaahiRides - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</div>' +
+          '<div style="display:inline-block;margin-top:3px;padding:5px 14px;border-radius:999px;background:rgba(212,175,55,.18);border:1.5px solid #D4AF37;color:#fff;font-size:13.5px;font-weight:800;width:fit-content">📍 ' + stateLabel + '</div>' +
+        '</div>';
+
+      heroH1.replaceWith(brandLockup);
+    }
+  }
+
 
     const brandHeader = document.createElement('div');
     brandHeader.id = 'saahiCorporateBrandHeader';
