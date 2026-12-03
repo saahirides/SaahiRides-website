@@ -2,6 +2,28 @@
   const isHome = /(^|\/)(index\.html)?$/i.test(window.location.pathname);
   const rootEl = document.querySelector('.container') || document.querySelector('main');
   if (!rootEl) return;
+  if (!document.getElementById('saahiCorporateBrandHeader')) {
+    const pathLower = window.location.pathname.toLowerCase();
+    let stateLabel = 'Telangana, Andhra Pradesh & Karnataka Operations';
+    if (pathLower.includes('andhra')) stateLabel = 'Andhra Pradesh State Operations';
+    else if (pathLower.includes('telangana')) stateLabel = 'Telangana State Operations';
+    else if (pathLower.includes('karnataka')) stateLabel = 'Karnataka State Operations';
+
+    document.querySelectorAll('img').forEach(function (img) {
+      const s = (img.getAttribute('src') || '').toLowerCase();
+      if ((s.includes('eagle') || s.includes('bird') || s.includes('logo')) && !s.includes('saahi-eagle-logo')) {
+        const box = img.closest('div');
+        if (box && box.offsetHeight > 120 && box.offsetHeight < 450) box.style.display = 'none';
+      }
+    });
+
+    const brandHeader = document.createElement('div');
+    brandHeader.id = 'saahiCorporateBrandHeader';
+    brandHeader.style.cssText = 'display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#06122E,#0b1c3d);border:1.5px solid rgba(212,175,55,.45);border-radius:16px;padding:16px 20px;margin:14px 24px 10px';
+    brandHeader.innerHTML = '<img src="assets/saahi-eagle-logo.png" alt="SaahiRides Transit Pvt. Ltd." style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;background:#06122E;flex-shrink:0"><div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:22px;font-weight:900;color:#FFE27A;letter-spacing:.3px">SaahiRides Transit Pvt. Ltd.</div><div style="font-size:14.5px;font-weight:800;color:#00F0FF">SaahiRides - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</div><div style="display:inline-block;margin-top:3px;padding:4px 12px;border-radius:999px;background:rgba(212,175,55,.16);border:1px solid #D4AF37;color:#fff;font-size:13px;font-weight:800;width:fit-content">📍 ' + stateLabel + '</div></div>';
+
+    rootEl.insertBefore(brandHeader, rootEl.firstChild);
+  }
 
   if (!document.getElementById('saahiCommonGridStyle')) {
     const style = document.createElement('style');
