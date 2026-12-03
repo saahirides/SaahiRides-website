@@ -2,60 +2,57 @@
   const isHome = /(^|\/)(index\.html)?$/i.test(window.location.pathname);
   const rootEl = document.querySelector('.container') || document.querySelector('main');
   if (!rootEl) return;
-    if (!document.getElementById('saahiCorporateBrandHeader')) {
+      if (!document.getElementById('saahiCorporateBrandHeader')) {
     const pathLower = window.location.pathname.toLowerCase();
     let stateLabel = 'Telangana, Andhra Pradesh & Karnataka Operations';
     if (pathLower.includes('andhra')) stateLabel = 'Andhra Pradesh State Operations';
     else if (pathLower.includes('telangana')) stateLabel = 'Telangana State Operations';
     else if (pathLower.includes('karnataka')) stateLabel = 'Karnataka State Operations';
 
-    // 1. Update small navbar logo to the new matte blue eagle & hide old white-box bird
-    document.querySelectorAll('img').forEach(function (img) {
-      const s = (img.getAttribute('src') || '').toLowerCase();
-      if ((s.includes('eagle') || s.includes('bird') || s.includes('logo')) && !s.includes('saahi-eagle-logo')) {
-        if (img.offsetHeight <= 70) {
-          img.src = 'assets/saahi-eagle-logo.png';
-          img.style.borderRadius = '50%';
-          img.style.border = '1.5px solid #D4AF37';
-        } else {
-          const box = img.closest('div');
-          if (box && box.offsetHeight > 120 && box.offsetHeight < 450) box.style.display = 'none';
-        }
-      }
+    // 1. Replace small top-navbar logo with new Matte Blue Eagle
+    const navImg = document.querySelector('header img, nav img, .topbar img');
+    if (navImg) {
+      navImg.src = 'assets/saahi-eagle-logo.png';
+      navImg.style.borderRadius = '50%';
+      navImg.style.border = '1.5px solid #D4AF37';
+      navImg.style.objectFit = 'cover';
+    }
+
+    // 2. Find the "SaahiRides State Operations" hero heading (h1 or h2)
+    const heroHeading = Array.from(document.querySelectorAll('h1, h2')).find(function (el) {
+      return (el.textContent || '').toLowerCase().includes('saahirides state operations');
     });
 
-    // 2. Replace duplicate hero heading directly with the unified Matte Blue Eagle Brand Lockup
-    const heroH1 = Array.from(document.querySelectorAll('h1')).find(function (h) {
-      return (h.textContent || '').toLowerCase().includes('saahirides');
-    });
-    const heroContainer = heroH1 ? heroH1.parentElement : null;
+    if (heroHeading && heroHeading.parentElement) {
+      const heroLeft = heroHeading.parentElement;
+      const heroSub = heroLeft.querySelector('p');
+      if (heroSub) heroSub.style.display = 'none';
 
-    if (heroContainer) {
-      const oldSub = heroContainer.querySelector('p');
-      if (oldSub) oldSub.style.display = 'none';
-
+      // Replace hero heading with SaahiRides Transit Pvt. Ltd. + Slogan + State Badge
       const brandLockup = document.createElement('div');
       brandLockup.id = 'saahiCorporateBrandHeader';
-      brandLockup.style.cssText = 'display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:10px 0 16px';
+      brandLockup.style.cssText = 'display:flex;flex-direction:column;gap:6px;margin:8px 0 16px';
       brandLockup.innerHTML =
-        '<img src="assets/saahi-eagle-logo.png" alt="SaahiRides Transit Pvt. Ltd." style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2.5px solid #D4AF37;background:#06122E;flex-shrink:0;box-shadow:0 4px 18px rgba(0,240,255,.18)">' +
-        '<div style="display:flex;flex-direction:column;gap:5px">' +
-          '<div style="font-size:28px;font-weight:900;color:#FFE27A;line-height:1.15;letter-spacing:.3px">SaahiRides Transit Pvt. Ltd.</div>' +
-          '<div style="font-size:15.5px;font-weight:800;color:#00F0FF">SaahiRides - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</div>' +
-          '<div style="display:inline-block;margin-top:3px;padding:5px 14px;border-radius:999px;background:rgba(212,175,55,.18);border:1.5px solid #D4AF37;color:#fff;font-size:13.5px;font-weight:800;width:fit-content">📍 ' + stateLabel + '</div>' +
-        '</div>';
+        '<div style="font-size:32px;font-weight:900;color:#FFE27A;line-height:1.15;letter-spacing:.3px">SaahiRides Transit Pvt. Ltd.</div>' +
+        '<div style="font-size:16px;font-weight:800;color:#00F0FF">SaahiRides - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</div>' +
+        '<div style="display:inline-block;margin-top:4px;padding:6px 14px;border-radius:999px;background:rgba(212,175,55,.18);border:1.5px solid #D4AF37;color:#fff;font-size:14px;font-weight:800;width:fit-content">📍 ' + stateLabel + '</div>';
 
-      heroH1.replaceWith(brandLockup);
+      heroHeading.replaceWith(brandLockup);
+
+      // 3. Replace the right-side white red-eagle box with the sleek dark Matte Blue Eagle Crest
+      const heroSection = heroLeft.parentElement;
+      if (heroSection) {
+        const rightBox = Array.from(heroSection.children).find(function (child) {
+          return child !== heroLeft;
+        });
+        if (rightBox) {
+          rightBox.style.cssText =
+            'display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#0d254c 0%,#06122E 75%);border:2px solid #D4AF37;border-radius:20px;padding:18px;box-shadow:0 8px 28px rgba(0,240,255,.15)';
+          rightBox.innerHTML =
+            '<img src="assets/saahi-eagle-logo.png" alt="SaahiRides Transit Pvt. Ltd." style="width:100%;max-width:250px;height:auto;border-radius:16px;object-fit:contain">';
+        }
+      }
     }
-  }
-
-
-    const brandHeader = document.createElement('div');
-    brandHeader.id = 'saahiCorporateBrandHeader';
-    brandHeader.style.cssText = 'display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#06122E,#0b1c3d);border:1.5px solid rgba(212,175,55,.45);border-radius:16px;padding:16px 20px;margin:14px 24px 10px';
-    brandHeader.innerHTML = '<img src="assets/saahi-eagle-logo.png" alt="SaahiRides Transit Pvt. Ltd." style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;background:#06122E;flex-shrink:0"><div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:22px;font-weight:900;color:#FFE27A;letter-spacing:.3px">SaahiRides Transit Pvt. Ltd.</div><div style="font-size:14.5px;font-weight:800;color:#00F0FF">SaahiRides - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</div><div style="display:inline-block;margin-top:3px;padding:4px 12px;border-radius:999px;background:rgba(212,175,55,.16);border:1px solid #D4AF37;color:#fff;font-size:13px;font-weight:800;width:fit-content">📍 ' + stateLabel + '</div></div>';
-
-    rootEl.insertBefore(brandHeader, rootEl.firstChild);
   }
 
   if (!document.getElementById('saahiCommonGridStyle')) {
@@ -96,6 +93,7 @@
         m.style.display = 'flex';
       }
     };
+
 
     const commonGrid = document.querySelector('.common-grid');
     if (commonGrid && !commonGrid.dataset.saahiNineCards) {
