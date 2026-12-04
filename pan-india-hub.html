@@ -704,7 +704,7 @@ grid.innerHTML = filtered.map((route) => {
           ? `${routingTag} Hi SaahiRides! I want a quote for Hyderabad → ${route.title} (${route.state}).`
           : `${routingTag} Hi SaahiRides! Please notify me for ${route.tier} (${meta.target}) launch updates: Hyderabad → ${route.title} (${route.state}).`;
 
-        const waUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+       const waUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
         const safeImgSrc = `pan-india/${encodeURIComponent(route.file)}`;
 
         return `
