@@ -4,10 +4,22 @@
   if (!rootEl) return;
       if (!document.getElementById('saahiCorporateBrandHeader')) {
     const pathLower = window.location.pathname.toLowerCase();
-    let stateLabel = 'Telangana, Andhra Pradesh & Karnataka Operations';
-    if (pathLower.includes('andhra')) stateLabel = 'Andhra Pradesh State Operations';
-    else if (pathLower.includes('telangana')) stateLabel = 'Telangana State Operations';
-    else if (pathLower.includes('karnataka')) stateLabel = 'Karnataka State Operations';
+       let stateLabel = 'Tier 1 Pan-India State Operations';
+    let stateCode = 'TS';
+    if (pathLower.includes('andhra')) { stateLabel = 'Andhra Pradesh State Operations'; stateCode = 'AP'; }
+    else if (pathLower.includes('telangana')) { stateLabel = 'Telangana State Operations'; stateCode = 'TS'; }
+    else if (pathLower.includes('karnataka')) { stateLabel = 'Karnataka State Operations'; stateCode = 'KA'; }
+    else if (pathLower.includes('tamil')) { stateLabel = 'Tamil Nadu State Operations'; stateCode = 'TN'; }
+    else if (pathLower.includes('kerala')) { stateLabel = 'Kerala State Operations'; stateCode = 'KL'; }
+    else if (pathLower.includes('goa')) { stateLabel = 'Goa State Operations'; stateCode = 'GA'; }
+    else if (pathLower.includes('maharashtra')) { stateLabel = 'Maharashtra State Operations'; stateCode = 'MH'; }
+
+    const waBookBtn = document.getElementById('stWaBook');
+    if (waBookBtn) {
+      const msg = '[SR-T1-' + stateCode + ' | MOBILITY | CUSTOMER] Hi SaahiRides! I want to book a ride in ' + stateLabel.replace(' State Operations', '') + '.';
+      waBookBtn.href = 'https://wa.me' + encodeURIComponent(msg);
+    }
+
 
     // 1. Replace small top-navbar logo with new Matte Blue Eagle
     const navImg = document.querySelector('header img, nav img, .topbar img');
