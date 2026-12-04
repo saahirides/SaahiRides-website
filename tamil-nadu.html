@@ -218,9 +218,10 @@
   }
 
   const waBase = ['https:/', 'wa.me', '919347946026'].join('/');
-  const waText = '[SR-T1-' + code + ' | MOBILITY | CUSTOMER] Hi SaahiRides! I want to book a ride in ' + info.name + '.';
-  if (waBook) {
-    waBook.href = waBase + '?text=' + encodeURIComponent(waText);
+  const waBookBtn = document.getElementById('stWaBook');
+  if (waBookBtn) {
+    const waText = '[SR-T1-' + stateCode + ' | MOBILITY | CUSTOMER] Hi SaahiRides! I want to book a ride in ' + stateLabel.replace(' State Operations', '') + '.';
+    waBookBtn.href = waBase + '?text=' + encodeURIComponent(waText);
   }
 
   if (pkgGrid && info.packages) {
