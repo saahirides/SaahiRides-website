@@ -5,14 +5,14 @@
       if (!document.getElementById('saahiCorporateBrandHeader')) {
     const pathLower = window.location.pathname.toLowerCase();
        let stateLabel = 'Tier 1 Pan-India State Operations';
-    let stateCode = 'TS';
-    if (pathLower.includes('andhra')) { stateLabel = 'Andhra Pradesh State Operations'; stateCode = 'AP'; }
-    else if (pathLower.includes('telangana')) { stateLabel = 'Telangana State Operations'; stateCode = 'TS'; }
-    else if (pathLower.includes('karnataka')) { stateLabel = 'Karnataka State Operations'; stateCode = 'KA'; }
-    else if (pathLower.includes('tamil')) { stateLabel = 'Tamil Nadu State Operations'; stateCode = 'TN'; }
-    else if (pathLower.includes('kerala')) { stateLabel = 'Kerala State Operations'; stateCode = 'KL'; }
-    else if (pathLower.includes('goa')) { stateLabel = 'Goa State Operations'; stateCode = 'GA'; }
-    else if (pathLower.includes('maharashtra')) { stateLabel = 'Maharashtra State Operations'; stateCode = 'MH'; }
+    let stateLabel = 'Tier 1 Pan-India State Operations';
+    if (pathLower.includes('andhra')) stateLabel = 'Andhra Pradesh State Operations';
+    else if (pathLower.includes('telangana')) stateLabel = 'Telangana State Operations';
+    else if (pathLower.includes('karnataka')) stateLabel = 'Karnataka State Operations';
+    else if (pathLower.includes('tamil')) stateLabel = 'Tamil Nadu State Operations';
+    else if (pathLower.includes('kerala')) stateLabel = 'Kerala State Operations';
+    else if (pathLower.includes('goa')) stateLabel = 'Goa State Operations';
+    else if (pathLower.includes('maharashtra')) stateLabel = 'Maharashtra State Operations';
 
     const waBookBtn = document.getElementById('stWaBook');
     if (waBookBtn) {
