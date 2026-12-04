@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaahiRides Tamil Nadu Hub (Chennai) | SafeRide - SaafeRide @ SaahiPrice</title>
+<meta name="supabase-anon-key" content="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV6d3ViYnpseXRxcWV3cWlib2JyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI3NDYzNzcsImV4cCI6MjEwODMyMjM3N30.JwX1vOvoFhvao5FyYTUJYpgtztCncdpnbe9ZZiHVZVE">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:radial-gradient(ellipse at top,#132b53 0%,#06122E 52%,#030817 100%);font-family:'Segoe UI',Arial,sans-serif;color:#fff;line-height:1.6}
+  .container{max-width:1180px;margin:0 auto;background:#071931;box-shadow:0 12px 50px rgba(0,0,0,.35)}
+  .top-nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 22px;background:#030817;border-bottom:2px solid #D4AF37}
+  .brand-mini{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:clamp(16px,2.2vw,23px);background:linear-gradient(100deg,#F97316 0%,#FFD400 50%,#D4AF37 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .brand-mini img{width:54px;height:54px;object-fit:contain}
+  .nav-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .nav-links a{color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+  .nav-links a:hover{color:#FFD700}
+  .hub-bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#0b1c3d;border-bottom:1px solid rgba(255,215,0,.35)}
+  .hub-pill{padding:8px 13px;border-radius:9px;border:1px solid #46618b;background:#06122E;color:#fff;text-decoration:none;font-size:12.5px;font-weight:800}
+  .hub-pill.active{background:linear-gradient(100deg,#D4AF37,#FFE66D);color:#06122E;border-color:#FFE66D}
+  .role-bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#06122E;border-bottom:1px solid rgba(255,255,255,.08)}
+  .role-btn{flex:1 1 140px;text-align:center;padding:9px 10px;border-radius:9px;border:1px solid rgba(255,215,0,.5);background:#10284d;color:#FFD700;text-decoration:none;font-size:12.5px;font-weight:800}
+  .role-btn.admin{background:linear-gradient(100deg,#D4AF37,#FFE66D);color:#06122E}
+  .state-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:30px 24px;border-bottom:2px solid #D4AF37}
+  .badge{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #00F0FF;color:#00F0FF;font-size:12px;font-weight:800;margin-bottom:10px}
+  .state-hero h1{font-size:clamp(28px,4.5vw,46px);color:#FFD700;line-height:1.12;margin-bottom:8px}
+  .lang-row{display:flex;gap:8px;margin:14px 0}
+  .lang-btn{padding:8px 14px;border-radius:8px;border:1px solid #D4AF37;background:#06122E;color:#FFD700;font-weight:800;cursor:pointer}
+  .lang-btn.active{background:#FFD700;color:#06122E}
+  .hero-img{border:2px solid #D4AF37;border-radius:16px;overflow:hidden;background:#0b1c3d}
+  .hero-img img{width:100%;max-height:320px;object-fit:cover;display:block}
+  .ceo-box{margin:20px 24px;padding:20px;border-radius:15px;background:linear-gradient(145deg,#10284d,#0b1c3d);border:1.5px solid #FFD700}
+  .ceo-box h2{color:#FFD700;font-size:19px;margin-bottom:6px}
+  .offer-box{margin:0 24px 20px;padding:18px 20px;border-radius:14px;background:rgba(37,211,102,.12);border:1.5px solid #25D366}
+  .offer-box strong{color:#6ee7b7;display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .partner-section{margin:0 24px 24px;padding:22px;border-radius:16px;background:#0b1c3d;border:1.5px solid #00F0FF}
+  .partner-section h2{color:#00F0FF;font-size:21px;margin-bottom:6px}
+  .partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+  .partner-card{background:#16223F;border:1px solid rgba(255,215,0,.45);border-radius:13px;padding:16px}
+  .partner-card h3{color:#FFD700;font-size:16.5px;margin:4px 0 6px}
+  .partner-tag{display:inline-block;background:rgba(0,240,255,.15);color:#00F0FF;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px}
+  .common-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:0 24px 26px}
+  .common-card{background:#16223F;border:1px solid rgba(255,215,0,.35);border-radius:14px;padding:18px;text-decoration:none;color:#fff;display:block;transition:transform .18s}
+  .common-card:hover{transform:translateY(-3px);border-color:#00F0FF}
+  .common-card h3{color:#FFD700;font-size:16.5px;margin-bottom:6px}
+  .common-card p{color:#cbd5e1;font-size:13px}
+  @media(max-width:760px){.state-hero{grid-template-columns:1fr}}
+</style>
+</head>
+<!-- CHANGE ONLY data-state="TN" (tamil-nadu.html), "KL" (kerala.html), "GA" (goa.html), or "MH" (maharashtra.html) -->
+<body data-state="TN">
+<div class="container">
+  <nav class="top-nav">
+    <a class="brand-mini" href="index.html"><img src="assets/saahi-eagle-logo.png" alt="SaahiRides Logo"><span>SaahiRides Transit Pvt. Ltd.</span></a>
+    <div class="nav-links">
+      <a href="index.html">🏛️ Hyderabad Core HQ</a>
+      <a href="pan-india-hub.html">🇮🇳 Pan-India 4-Tier Hub</a>
+      <a href="index.html#fare-chart">Price Pages</a>
+      <a href="index.html#vehicle-lists">Vehicle Categories</a>
+      <a href="ceo-blog.html">CEO's Blogs</a>
+      <a href="news-desk.html">News Desk</a>
+    </div>
+  </nav>
+  <div class="hub-bar">
+    <a href="index.html" class="hub-pill">1. Hyderabad Core HQ (Default)</a>
+    <a href="telangana.html" class="hub-pill" data-nav="TS">2. Telangana State (Hyderabad)</a>
+    <a href="andhra-pradesh.html" class="hub-pill" data-nav="AP">3. Andhra Pradesh (Amaravati)</a>
+    <a href="karnataka.html" class="hub-pill" data-nav="KA">4. Karnataka (Bengaluru)</a>
+    <a href="tamil-nadu.html" class="hub-pill" data-nav="TN">5. Tamil Nadu (Chennai)</a>
+    <a href="kerala.html" class="hub-pill" data-nav="KL">6. Kerala (Thiruvananthapuram)</a>
+    <a href="goa.html" class="hub-pill" data-nav="GA">7. Goa (Panaji)</a>
+    <a href="maharashtra.html" class="hub-pill" data-nav="MH">8. Maharashtra (Mumbai / Pune)</a>
+  </div>
+
+  <div class="role-bar">
+    <a href="customer.html" class="role-btn">👤 Customers Login</a>
+    <a href="driver.html" class="role-btn">🚖 Drivers Login</a>
+    <a href="partnership-crm.html" class="role-btn">🤝 State Travel Partners Login</a>
+    <a href="hr.html" class="role-btn">🏢 HR Policies &amp; Portal</a>
+    <a href="admin.html" class="role-btn admin">🛡️ Founder Super Admin</a>
+  </div>
+
+  <section class="state-hero">
+    <div>
+      <span class="badge" id="stCapitalBadge">Capital: Chennai • Tamil Nadu Hub</span>
+      <h1 id="stTitle">SaahiRides State Operations</h1>
+      <p style="color:#00F0FF;font-weight:800;margin-bottom:8px">SafeRide - SaafeRide @ SaahiPrice • Monitored from Hyderabad Core HQ</p>
+      <div class="lang-row">
+        <button type="button" class="lang-btn active" id="stBtnEn">English</button>
+        <button type="button" class="lang-btn" id="stBtnReg">தமிழ் (Tamil)</button>
+      </div>
+      <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
+        <a id="stWaBook" href="https://wa.me" target="_blank" rel="noopener" style="padding:12px 18px;border-radius:10px;background:#25D366;color:#fff;font-weight:800;text-decoration:none">💬 Book State Ride on WhatsApp</a>
+        <a href="fare-estimator.html" style="padding:12px 18px;border-radius:10px;border:1.5px solid #FFD700;color:#FFD700;font-weight:800;text-decoration:none">🧮 Calculate Fare</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img id="stHeroImg" src="assets/saahi-eagle-logo.png" alt="State Hub Landmark">
+    </div>
+  </section>
+
+  <!-- Live CEO Message & Live State Offers -->
+  <section class="ceo-box">
+    <h2>🎙️ Live Message from the Founder &amp; CEO</h2>
+    <p id="stCeoMsg" style="color:#f8fafc;font-size:15px"></p>
+  </section>
+
+  <section class="offer-box">
+    <strong>⚡ Live State Offer &amp; Campaign</strong>
+    <p id="stOfferMsg" style="color:#fff;font-weight:700;font-size:15px"></p>
+  </section>
+
+  <!-- State Travel Partner Managed Pilgrimage & State Tour Packages -->
+  <section class="partner-section">
+    <h2>🛕 State Travel Partner Pilgrimage &amp; State Tour Packages</h2>
+    <p style="color:#cbd5e1;font-size:13.5px">Curated and operated locally by verified State Travel Partners under SaahiRides Central Quality &amp; Safety Standards.</p>
+    <div class="partner-grid" id="stPartnerPackagesGrid"></div>
+  </section>
+
+  <!-- Common Pan-India Modules Present on Every State Page -->
+  <section class="common-grid" aria-label="Shared Pan-India SaahiRides Modules">
+    <a href="index.html#fare-chart" class="common-card"><h3>₹ Price Pages &amp; Subscriptions</h3><p>Central 30 km cumulative On-Demand slabs, Outstation tariffs &amp; 30-day Route-Lock plans.</p></a>
+    <a href="index.html#vehicle-lists" class="common-card"><h3>🚘 Vehicle Categories</h3><p>Sawari (Bike, Scooty, EV, Auto, Cab), Premium, Rental &amp; Outstation vehicle lists.</p></a>
+    <a href="index.html#saahi-table-of-contents" class="common-card"><h3>🔧 Central Garage Network</h3><p>Centralised vehicle inspection, safety standards &amp; upcoming SaahiRides Garage Services.</p></a>
+    <a href="hr.html" class="common-card"><h3>📋 HR Policies &amp; Charter</h3><p>Brand Ambassador dignity, Zero-Tipping, 24-hour KYC validation &amp; state HR governance.</p></a>
+    <a href="pan-india-hub.html" class="common-card"><h3>🗺️ Pan-India 4-Tier Hub &amp; 108 Tours</h3><p>Pan-India temple circuits, family combos &amp; 108 curated destinations across 28 states.</p></a>
+    <a href="ceo-blog.html" class="common-card"><h3>✍️ CEO's Blogs &amp; State News</h3><p>Founder stories, smarter package planning tips &amp; live state announcements.</p></a>
+  </section>
+</div>
+<script>
+(function initTier1StateData() {
+  const code = (document.body.getAttribute('data-state') || 'TN').toUpperCase();
+  const STATE_DATA = {
+    TN: {
+      name: 'Tamil Nadu',
+      capital: 'Chennai',
+      regLabel: 'தமிழ் (Tamil)',
+      ceoEn: 'Welcome to SaahiRides Tamil Nadu! From Chennai airport transfers to Thanjavur, Madurai, Kanchipuram & Kanyakumari temple circuits, enjoy zero-surge SaahiPrice rides monitored 24/7 from Hyderabad Core HQ.',
+      ceoReg: 'சாஹிரைட்ஸ் தமிழ்நாடு மையத்திற்கு நல்வரவு! சென்னை, தஞ்சாவூர், மதுரை, காஞ்சிபுரம் மற்றும் கன்னியாகுமரி பயணங்களுக்கு உயர்வுக் கட்டணமில்லா (Zero-Surge) பாதுகாப்பான சேவை.',
+      offer: 'Tamil Nadu Temple & Airport Special: Flat ₹300 OFF on Round-Trip Outstation Innova Crysta & Ertiga bookings + Zero Surge Pricing across Chennai.',
+      packages: [
+        { tag: 'TEMPLE CIRCUIT', title: 'Thanjavur Brihadeeswarar & Navagraha', desc: 'Chauffeur-driven Sedan / Ertiga / Crysta with verified temple-route drivers.', img: 'pan-india/SR-hyd-to-tanjavur.jpg' },
+        { tag: 'HERITAGE & COAST', title: 'Kanchipuram • Mahabalipuram • Madurai', desc: 'Customised family darshan & heritage tour with all-inclusive toll, parking & bata.', img: 'pan-india/SR-hyd-to-mudharai.jpg' },
+        { tag: 'SOUTHERN TIP', title: 'Kanyakumari Triveni Sangam & Rameshwaram', desc: 'Multi-day pilgrimage & coastal circuit starting from Chennai or Hyderabad.', img: 'pan-india/SR-hyd-to-kanyakumari.jpg' }
+      ]
+    },
+    KL: {
+      name: 'Kerala',
+      capital: 'Thiruvananthapuram',
+      regLabel: 'മലയാളം (Malayalam)',
+      ceoEn: 'Welcome to SaahiRides Kerala! Whether exploring Wayanad hills, Alleppey backwaters, Bekal Fort, or Sabarimala pilgrimage circuits, travel with verified chauffeurs at transparent SaahiPrice fares.',
+      ceoReg: 'സാഹിറൈഡ്സ് കേരളത്തിലേക്ക് സ്വാഗതം! വയനാട്, ആലപ്പുഴ, ബേക്കൽ കോട്ട, ശബരിമല തീർത്ഥാടന യാത്രകൾക്ക് സുരക്ഷിതവും സുതാര്യവുമായ നിരക്കുകൾ.',
+      offer: 'Kerala Backwaters & Hills Offer: Zero-Surge Airport Transfers in Kochi & Trivandrum + 5% OFF on 3+ Day Wayanad & Munnar Family Packages.',
+      packages: [
+        { tag: 'HILL ESCAPE', title: 'Wayanad Misty Hills & Wildlife Retreat', desc: 'Dedicated hill-certified chauffeurs in Ertiga, Innova Crysta & Force Urbania.', img: 'pan-india/SR-hyd-to-waynard.jpg' },
+        { tag: 'BACKWATERS', title: 'Alleppey Houseboat & Kochi Coastal Circuit', desc: 'Seamless airport pickup to Alleppey backwaters with zero hidden charges.', img: 'pan-india/SR-hyd-to-alleppy.jpg' },
+        { tag: 'NORTH MALABAR', title: 'Bekal Fort & Kasaragod Heritage Drive', desc: 'Scenic coastal drive & family getaway monitored centrally from Hyderabad HQ.', img: 'pan-india/SR-hyd-to-bekal-fort.jpg' }
+      ]
+    },
+    GA: {
+      name: 'Goa',
+      capital: 'Panaji',
+      regLabel: 'कोंकणी (Konkani)',
+      ceoEn: 'Welcome to SaahiRides Goa! Say goodbye to unpredictable tourist cab surges. Book fixed-tariff North & South Goa sightseeing, Mopa/Dabolim airport transfers, and intercity rides at SaahiPrice.',
+      ceoReg: 'साहीरायड्स गोंय केंद्रांत येवकार! मोपा आनी दाबोळीम विमानतळ प्रवास तशेंच उत्तर आनी दक्षीण गोंय भोंवडे खातीर थारावीक आनी पारदर्शक दर.',
+      offer: 'Goa Zero-Surge Guarantee: Fixed transparent airport transfers (Mopa & Dabolim) + 8hr/80km & 12hr/120km full-day Goa sightseeing packages.',
+      packages: [
+        { tag: 'AIRPORT & BEACHES', title: 'North Goa Beaches & Fort Aguada Full-Day', desc: '12-hour chauffeur-driven AC Cab / Ertiga / Crysta with zero surge pricing.', img: 'pan-india/saahirides-tier1.jpg' },
+        { tag: 'HERITAGE & SOUTH', title: 'Old Goa Churches, Panaji & Palolem Circuit', desc: 'Curated family & couple sightseeing with verified, courteous Brand Ambassadors.', img: 'pan-india/next-inline-tier1-expansion.jpg' }
+      ]
+    },
+    MH: {
+      name: 'Maharashtra',
+      capital: 'Mumbai / Pune',
+      regLabel: 'मराठी (Marathi)',
+      ceoEn: 'Welcome to SaahiRides Maharashtra! Connecting Mumbai, Pune, Shirdi, Nashik, and the Samarth Ramdas circuit with zero-surge Sawari, Executive Rentals, and All-India Outstation cabs.',
+      ceoReg: 'साहीराईड्स महाराष्ट्र केंद्रात आपले स्वागत आहे! मुंबई, पुणे, शिर्डी आणि समर्थ सर्किट प्रवासासाठी शून्य सरचार्ज आणि पारदर्शक साहीप्राईस दर.',
+      offer: 'Maharashtra Shirdi & Express Offer: All-inclusive Mumbai–Pune & Hyderabad–Shirdi–Nashik round trips with toll, parking & driver bata included.',
+      packages: [
+        { tag: 'SPIRITUAL CIRCUIT', title: 'Samarth Ramdas & Sajjangad Yatra', desc: 'Dedicated pilgrimage fleet from Pune, Mumbai & Hyderabad with verified chauffeurs.', img: 'pan-india/saahirides-tier1.jpg' },
+        { tag: 'JYOTIRLINGA & SHIRDI', title: 'Shirdi Sai Baba • Trimbakeshwar • Shani Shingnapur', desc: 'All-inclusive family darshan package with Innova Crysta & Force Urbania options.', img: 'pan-india/next-inline-tier1-expansion.jpg' }
+      ]
+    }
+  };
+
+  const info = STATE_DATA[code] || STATE_DATA.TN;
+
+  document.querySelectorAll('.hub-bar .hub-pill').forEach(function (pill) {
+    if ((pill.getAttribute('data-nav') || '').toUpperCase() === code) {
+      pill.classList.add('active');
+    }
+  });
+
+  const badge = document.getElementById('stCapitalBadge');
+  const ceoMsg = document.getElementById('stCeoMsg');
+  const offerMsg = document.getElementById('stOfferMsg');
+  const btnEn = document.getElementById('stBtnEn');
+  const btnReg = document.getElementById('stBtnReg');
+  const waBook = document.getElementById('stWaBook');
+  const pkgGrid = document.getElementById('stPartnerPackagesGrid');
+
+  if (badge) badge.textContent = 'Capital: ' + info.capital + ' • ' + info.name + ' Hub';
+  if (ceoMsg) ceoMsg.textContent = info.ceoEn;
+  if (offerMsg) offerMsg.textContent = info.offer;
+  if (btnReg) btnReg.textContent = info.regLabel;
+
+  if (btnEn && btnReg && ceoMsg) {
+    btnEn.addEventListener('click', function () {
+      btnEn.classList.add('active');
+      btnReg.classList.remove('active');
+      ceoMsg.textContent = info.ceoEn;
+    });
+    btnReg.addEventListener('click', function () {
+      btnReg.classList.add('active');
+      btnEn.classList.remove('active');
+      ceoMsg.textContent = info.ceoReg;
+    });
+  }
+
+  const waBase = ['https:/', 'wa.me', '919347946026'].join('/');
+  const waText = '[SR-T1-' + code + ' | MOBILITY | CUSTOMER] Hi SaahiRides! I want to book a ride in ' + info.name + '.';
+  if (waBook) {
+    waBook.href = waBase + '?text=' + encodeURIComponent(waText);
+  }
+
+  if (pkgGrid && info.packages) {
+    pkgGrid.innerHTML = info.packages.map(function (p) {
+      const pkgWa = '[SR-T1-' + code + ' | TOURS | CUSTOMER] Hi SaahiRides! I want a quote for ' + p.title + ' (' + info.name + ').';
+      const pkgUrl = waBase + '?text=' + encodeURIComponent(pkgWa);
+      const card = document.createElement('div');
+      card.className = 'partner-card';
+      card.innerHTML =
+        '<img src="' + p.img + '" alt="' + p.title + '" onerror="this.style.display=\'none\'" style="width:100%;height:140px;object-fit:cover;border-radius:9px;margin-bottom:8px">' +
+        '<span class="partner-tag">' + p.tag + '</span>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p style="font-size:13px;color:#cbd5e1;margin-bottom:12px">' + p.desc + '</p>' +
+        '<a href="' + pkgUrl + '" target="_blank" rel="noopener" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#25D366;color:#041b0d;font-weight:800;font-size:12.5px;text-decoration:none">Get Quote on WhatsApp →</a>';
+      return card.outerHTML;
+    }).join('');
+  }
+})();
+</script>
+<script src="assets/state-hub-enhancements.js?v=7" defer></script>
+</body>
+</html>
