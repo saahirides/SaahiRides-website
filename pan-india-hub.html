@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaahiRides Pan-India Hub | 4 Tiers • 28 States • 108 Destinations</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #040d21;
+      color: #e6eefc;
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      background: #06122E;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-left img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #D4AF37;
+      object-fit: cover;
+      background: #06122E;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFE27A;
+      letter-spacing: 0.4px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: #0b1c3d;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #FFE27A;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      background: #D4AF37;
+      color: #06122E;
+    }
+    .nav-links a.driver-cta {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    /* Main Container & Panels */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+    .panel {
+      background: #071931;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .section-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin-bottom: 4px;
+    }
+    h1, h2, h3 { margin: 0 0 8px; color: #ffffff; }
+    h1 { font-size: clamp(22px, 3.2vw, 32px); }
+    h2 { font-size: clamp(19px, 2.5vw, 25px); }
+
+    /* Master Pan-India Hero Banner */
+    .master-banner {
+      width: 100%;
+      max-height: 560px;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid #D4AF37;
+      background: #030917;
+      display: block;
+      margin: 16px auto 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #D4AF37, #FFE27A);
+      color: #06122E;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: inline-block;
+    }
+    .btn-outline {
+      border: 1.5px solid #D4AF37;
+      color: #FFE27A;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: inline-block;
+    }
+    /* 4-Tier Rollout Matrix */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .tier-card {
+      background: #0b1c3d;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+    .tier-card:hover { transform: translateY(-3px); }
+    .tier-card.tier-live {
+      border: 2px solid #10b981;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.2);
+    }
+    .tier-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 12px;
+      background: #030917;
+    }
+    .status-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+    .badge-live {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+    .badge-upcoming {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid #f59e0b;
+    }
+    .tier-states {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 6px 0 14px;
+    }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tier-btn.live {
+      background: #10b981;
+      color: #03150e;
+    }
+    .tier-btn.upcoming {
+      background: #162b56;
+      color: #FFE27A;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    /* Strategic Fleet & Expansion Credibility Strip */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .strategy-card {
+      background: #0b1c3d;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .strategy-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      display: block;
+      background: #030917;
+    }
+    .strategy-card .caption {
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFE27A;
+    }
+
+    /* State-Specific On-Demand & Subscription Bar */
+    .mobility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .mobility-card {
+      background: #0b1c3d;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mobility-card h3 {
+      font-size: 16px;
+      color: #FFE27A;
+    }
+    .mobility-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0 0 12px;
+    }
+
+    /* Search & Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 20px;
+    }
+    .search-input {
+      flex: 1 1 280px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      background: #040d21;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #FFE27A; }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: #0b1c3d;
+      color: #e6eefc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #D4AF37;
+      color: #06122E;
+      border-color: #D4AF37;
+    }
+ /* Route Cards Grid */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+    .route-card {
+      background: #0b1c3d;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .route-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      background: #030917;
+      display: block;
+    }
+    .route-body {
+      padding: 14px;
+    }
+    .route-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0 6px;
+    }
+    .route-fleet {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .wa-btn {
+      display: block;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #25D366;
+      color: #041b0d;
+    }
+    .wa-btn.upcoming-btn {
+      background: #1e293b;
+      color: #FFE27A;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+    /* SaahiRides Group Ecosystem Footer Strip */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .eco-card {
+      background: #0b1c3d;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .eco-card h3 {
+      font-size: 15px;
+      color: #FFE27A;
+    }
+    .eco-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand-left">
+      <img src="saahirides-logo.png" alt="SaahiRides Eagle Crest" onerror="this.style.display='none'" />
+      <div>
+        <div class="brand-title">SaahiRides Transit Pvt. Ltd.</div>
+        <div class="brand-sub">SaafeRide @ SaahiPrice • 4 Tiers • 28 States • 108 Destinations</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#tier-matrix">4-Tier Rollout</a>
+      <a href="#mobility-vertical">State Mobility</a>
+      <a href="#route-directory">108 Tours Explorer</a>
+      <a href="https://wa.me." target="_blank" rel="noopener" class="driver-cta">+ Driver Partner</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. Master Pan-India Blueprint -->
+    <section class="panel">
+      <div class="section-kicker">National Mobility Blueprint</div>
+      <h1>One India • One SaahiRides — Pan-India Architecture</h1>
+      <p style="color:#cbd5e1; max-width:860px; margin:0;">
+        Starting from our Hyderabad central command hub, SaahiRides scales across 28 States &amp; 108 iconic outstation, pilgrimage, and heritage corridors under one transparent, unaltered SaahiPrice tariff structure.
+      </p>
+      <img
+        class="master-banner"
+        src="pan-india/saahirides-panindia-complete.jpg"
+        alt="SaahiRides Pan-India Complete Architecture"
+      />
+      <div class="hero-actions">
+        <a href="#route-directory" class="btn-primary" onclick="filterByTier('Tier 1')">Explore Live Tier 1 Tours</a>
+        <a href="#mobility-vertical" class="btn-outline">Book State Mobility &amp; Subscriptions</a>
+        <a href="#tier-matrix" class="btn-outline">View Upcoming Tiers 2–4</a>
+      </div>
+    </section>
+
+    <!-- 2. 4-Tier Phased Rollout Matrix -->
+    <section class="panel" id="tier-matrix">
+      <div class="section-kicker">Phased National Expansion</div>
+      <h2>4-Tier Rollout Status</h2>
+      <p style="color:#cbd5e1; margin:0;">
+        <strong>Tier 1 is 100% Live &amp; Operational.</strong> Tiers 2, 3, and 4 are mapped with milestone launch targets—pre-enquire on any upcoming corridor for priority launch alerts.
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-card tier-live">
+          <div>
+            <img src="pan-india/saahirides-tier1.jpg" alt="Tier 1 Live Operations" />
+            <span class="status-badge badge-live">✅ TIER 1 COMPLETE • LIVE NOW</span>
+            <h3>Tier 1 — South &amp; West Core</h3>
+            <p class="tier-states">
+              <strong>States Covered:</strong> Telangana, Andhra Pradesh, Karnataka, Kerala, Goa, Tamil Nadu &amp; Maharashtra.
+            </p>
+          </div>
+          <a href="#route-directory" class="tier-btn live" onclick="filterByTier('Tier 1')">
+            Browse Active Tier 1 Routes →
+          </a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <img src="pan-india/saahirides-tier2.jpg" alt="Tier 2 Upcoming Navratri 2027" />
+            <span class="status-badge badge-upcoming">🕒 TARGET: NAVRATRI 2027</span>
+            <h3>Tier 2 — Central &amp; East Corridor</h3>
+            <p class="tier-states">
+              <strong>States Covered:</strong> Pune Hub Expansion, Madhya Pradesh, Chhattisgarh, Odisha, Jharkhand &amp; Bihar.
+            </p>
+          </div>
+          <a href="#route-directory" class="tier-btn upcoming" onclick="filterByTier('Tier 2')">
+            Preview Tier 2 Routes (Navratri 2027)
+          </a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <img src="pan-india/saahirides-tier3.jpg" alt="Tier 3 Upcoming Jan 2028" />
+            <span class="status-badge badge-upcoming">🕒 TARGET: JAN 2028</span>
+            <h3>Tier 3 — North &amp; West Heritage</h3>
+            <p class="tier-states">
+              <strong>States Covered:</strong> Gujarat, Rajasthan, Delhi NCR, Uttar Pradesh, Haryana &amp; Punjab.
+            </p>
+          </div>
+          <a href="#route-directory" class="tier-btn upcoming" onclick="filterByTier('Tier 3')">
+            Preview Tier 3 Routes (Jan 2028)
+          </a>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <img src="pan-india/saahirides-tier4.jpg" alt="Tier 4 Upcoming Navratri 2029" />
+            <span class="status-badge badge-upcoming">🕒 TARGET: NAVRATRI 2029</span>
+            <h3>Tier 4 — Himalayan &amp; North-East</h3>
+            <p class="tier-states">
+              <strong>States Covered:</strong> Uttarakhand, Himachal Pradesh, J&amp;K, West Bengal, Sikkim &amp; North-East States.
+            </p>
+          </div>
+          <a href="#route-directory" class="tier-btn upcoming" onclick="filterByTier('Tier 4')">
+            Preview Tier 4 Routes (Navratri 2029)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Strategic Fleet & Expansion Credibility Strip -->
+    <section class="panel" id="fleet-blueprint">
+      <div class="section-kicker">Fleet &amp; Growth Roadmap</div>
+      <h2>Service Pillars &amp; Expansion Blueprints</h2>
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <img src="pan-india/next-inline-tier1-expansion.jpg" alt="Next In-Line Tier 1 Expansion" />
+          <div class="caption">Next In-Line: Tier 1 Corridor Density</div>
+        </div>
+        <div class="strategy-card">
+          <img src="pan-india/saahirides-rapid-expansion.jpg" alt="SaahiRides Rapid Expansion" />
+          <div class="caption">Rapid Multi-State Hub Expansion</div>
+        </div>
+        <div class="strategy-card">
+          <img src="pan-india/saahirides-luxury-premium-fleet.jpg" alt="Luxury & Premium Fleet" onerror="this.closest('.strategy-card').style.display='none'" />
+          <div class="caption">Luxury &amp; Executive Fleet (Crysta • Hycross • Urbania)</div>
+        </div>
+        <div class="strategy-card">
+          <img src="pan-india/saahirides-premium-ondemand.jpg" alt="Premium On-Demand Mobility" onerror="this.closest('.strategy-card').style.display='none'" />
+          <div class="caption">24/7 Chauffeur-Driven On-Demand Mobility</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Vertical A: State-Specific On-Demand & Subscriptions -->
+    <section class="panel" id="mobility-vertical">
+      <div class="section-kicker">Vertical A • State Mobility &amp; Subscriptions (Tier 1 Live)</div>
+      <h2>On-Demand Cabs &amp; Monthly Subscriptions</h2>
+      <p style="color:#cbd5e1; margin:0;">
+        Active across <strong>Telangana, Andhra Pradesh, Karnataka, Kerala, Goa, Tamil Nadu &amp; Maharashtra</strong>. Tap any category to connect directly with our Hyderabad Master Bot.
+      </p>
+
+      <div class="mobility-grid">
+        <div class="mobility-card">
+          <div>
+            <h3>1. Sawari (Daily &amp; City)</h3>
+            <p>Reliable daily point-to-point city rides and commuter subscriptions at fixed SaahiPrice fares.</p>
+          </div>
+          <a href="https://wa.me." target="_blank" rel="noopener" class="wa-btn">Book Sawari →</a>
+        </div>
+
+        <div class="mobility-card">
+          <div>
+            <h3>2. Premium Executive</h3>
+            <p>Chauffeur-driven executive sedans, Innova Crysta, Hycross &amp; Force Urbania for VIP &amp; corporate travel.</p>
+          </div>
+          <a href="https://wa.me." target="_blank" rel="noopener" class="wa-btn">Book Premium →</a>
+        </div>
+
+        <div class="mobility-card">
+          <div>
+            <h3>3. Rentals &amp; Subscriptions</h3>
+            <p>Flexible 4hr/40km, 8hr/80km, 12hr/120km packages and recurring corporate/family monthly plans.</p>
+          </div>
+          <a href="https://wa.me." target="_blank" rel="noopener" class="wa-btn">Book Rentals →</a>
+        </div>
+
+        <div class="mobility-card">
+          <div>
+            <h3>4. Intercity Outstation</h3>
+            <p>One-way drops and round-trip intercity cabs across all 7 Tier 1 states with verified highway chauffeurs.</p>
+          </div>
+          <a href="https://wa.me." target="_blank" rel="noopener" class="wa-btn">Book Outstation →</a>
+        </div>
+      </div>
+    </section>
+<!-- 5. Vertical B: Searchable 108 Pan-India Tours & Pilgrimages -->
+    <section class="panel" id="route-directory">
+      <div class="section-kicker">Vertical B • Pan-India Tours &amp; Pilgrimages (27 Active Visuals → 108 Target)</div>
+      <h2>All-India Outstation &amp; Pilgrimage Corridors</h2>
+      <p style="color:#cbd5e1; margin:0;">
+        Filter by Tier rollout or search any destination. <strong>Tier 1</strong> corridors are open for instant quotes; <strong>Tiers 2–4</strong> offer priority pre-enquiry for their milestone launch dates.
+      </p>
+
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="routeSearch"
+          class="search-input"
+          placeholder="Search destination or state (e.g., Tanjavur, Wayanad, Kutch, Bodh Gaya, Saputara)..."
+          oninput="renderRoutes()"
+        />
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-tier="ALL" onclick="filterByTier('ALL')">All Routes</button>
+          <button class="tab-btn" data-tier="Tier 1" onclick="filterByTier('Tier 1')">✅ Tier 1 (Live)</button>
+          <button class="tab-btn" data-tier="Tier 2" onclick="filterByTier('Tier 2')">🕒 Tier 2 (Navratri '27)</button>
+          <button class="tab-btn" data-tier="Tier 3" onclick="filterByTier('Tier 3')">🕒 Tier 3 (Jan '28)</button>
+          <button class="tab-btn" data-tier="Tier 4" onclick="filterByTier('Tier 4')">🕒 Tier 4 (Navratri '29)</button>
+        </div>
+      </div>
+
+      <div class="routes-grid" id="routesGrid"></div>
+    </section>
+<!-- 6. SaahiRides Group Ecosystem Preview -->
+    <section class="panel">
+      <div class="section-kicker">SaahiRides Group • Ecosystem Roadmap</div>
+      <h2>Beyond Transit: Integrated Mobility, Pit-Stop &amp; Bridal Vision</h2>
+      <div class="ecosystem-grid">
+        <div class="eco-card">
+          <h3>1. SaahiRides Transit (Core Engine)</h3>
+          <p>Pan-India chauffeur-driven mobility, subscriptions, and 108 pilgrimage/heritage corridors.</p>
+        </div>
+        <div class="eco-card">
+          <h3>2. SaahiRides Garage &amp; Pit-Stop Hub</h3>
+          <p>Multi-brand fleet servicing paired with affordable, hygienic dormitories and dining for travelers and drivers.</p>
+        </div>
+        <div class="eco-card">
+          <h3>3. SaahiRides Bridal Couture &amp; Studio</h3>
+          <p>All-under-one-roof bridal lehengas, styling, mehendi, makeup, ornaments, and juttis synced with wedding fleet logistics.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © SaahiRides Transit Pvt. Ltd. • Hyderabad, Telangana • Safe, Verified Chauffeur-Driven Outstation &amp; Pan-India Tours • Master Desk: +91 93479 46026
+  </footer>
+
+  <script>
+    const PAN_INDIA_ROUTES = [
+      // --- TIER 1: LIVE & OPERATIONAL (TS, AP, KA, KL, GOA, TN, MH) ---
+      { file: "SR-hyd-to-alleppy.jpg", title: "Alleppey Backwaters", state: "Kerala", code: "KL", tier: "Tier 1" },
+      { file: "SR-hyd-to-bekal-fort.jpg", title: "Bekal Fort Coastal Escape", state: "Kerala", code: "KL", tier: "Tier 1" },
+      { file: "SR-hyd-to-kanchipuram.jpg", title: "Kanchipuram Temple Circuit", state: "Tamil Nadu", code: "TN", tier: "Tier 1" },
+      { file: "SR-hyd-to-kanyakumari.jpg", title: "Kanyakumari Triveni Sangam", state: "Tamil Nadu", code: "TN", tier: "Tier 1" },
+      { file: "SR-hyd-to-madekeri.jpg", title: "Madikeri (Coorg Hills)", state: "Karnataka", code: "KA", tier: "Tier 1" },
+      { file: "SR-hyd-to-mahabalipuram.jpg", title: "Mahabalipuram Heritage", state: "Tamil Nadu", code: "TN", tier: "Tier 1" },
+      { file: "SR-hyd-to-mudharai.jpg", title: "Madurai Meenakshi Temple", state: "Tamil Nadu", code: "TN", tier: "Tier 1" },
+      { file: "SR-hyd-to-samarth.jpg", title: "Samarth Ramdas Circuit", state: "Maharashtra", code: "MH", tier: "Tier 1" },
+      { file: "SR-hyd-to-tanjavur.jpg", title: "Thanjavur (Brihadeeswarar)", state: "Tamil Nadu", code: "TN", tier: "Tier 1" },
+      { file: "SR-hyd-to-waynard.jpg", title: "Wayanad Hill Retreat", state: "Kerala", code: "KL", tier: "Tier 1" },
+
+      // --- TIER 2: TARGET NAVRATRI 2027 (PUNE HUB, MP, CG, OD, JH, BR) ---
+      { file: "SR-hyd-to-bodh-gaya.jpg", title: "Bodh Gaya Mahabodhi Circuit", state: "Bihar", code: "BR", tier: "Tier 2" },
+      { file: "SR-hyd-to-bodh-gaya-familyteirth.jpg", title: "Bodh Gaya Family Teerth", state: "Bihar", code: "BR", tier: "Tier 2" },
+      { file: "SR-hyd-to-chitrakut.jpg", title: "Chitrakoot Dham Yatra", state: "Madhya Pradesh", code: "MP", tier: "Tier 2" },
+      { file: "SR-hyd-to-omkareshwar.jpg", title: "Omkareshwar Jyotirlinga", state: "Madhya Pradesh", code: "MP", tier: "Tier 2" },
+      { file: "SR-hyd-to-orchha.jpg", title: "Orchha Royal Heritage", state: "Madhya Pradesh", code: "MP", tier: "Tier 2" },
+
+      // --- TIER 3: TARGET JAN 2028 (GJ, RJ, DELHI NCR, UP, HR, PB) ---
+      { file: "SR-hyd-to- Rannofkutch.jpg", title: "Rann of Kutch White Desert", state: "Gujarat", code: "GJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-bharatpur.jpg", title: "Bharatpur Bird Sanctuary", state: "Rajasthan", code: "RJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-bhuj.jpg", title: "Bhuj & Kutch Heritage", state: "Gujarat", code: "GJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-daman&due.jpg", title: "Daman & Diu Coastal Drive", state: "Daman & Diu / Gujarat", code: "GJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-jhansi.jpg", title: "Jhansi Bundelkhand Fort", state: "Uttar Pradesh", code: "UP", tier: "Tier 3" },
+      { file: "SR-hyd-to-kushinagar.jpg", title: "Kushinagar Buddhist Circuit", state: "Uttar Pradesh", code: "UP", tier: "Tier 3" },
+      { file: "SR-hyd-to-mount-abu.jpg", title: "Mount Abu & Dilwara", state: "Rajasthan", code: "RJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-saputara.jpg", title: "Saputara Hill Station", state: "Gujarat", code: "GJ", tier: "Tier 3" },
+      { file: "SR-hyd-to-statuofunitu.jpg", title: "Statue of Unity (Kevadia)", state: "Gujarat", code: "GJ", tier: "Tier 3" },
+
+      // --- TIER 4: TARGET NAVRATRI 2029 (UK, HP, J&K, WB, SK, NORTH-EAST) ---
+      { file: "SR-hyd-to-murshidabad.jpg", title: "Murshidabad Nawabi Trail", state: "West Bengal", code: "WB", tier: "Tier 4" },
+      { file: "SR-hyd-to-shantinekatan.jpg", title: "Shantiniketan Cultural Tour", state: "West Bengal", code: "WB", tier: "Tier 4" },
+      { file: "SR-hyd-to-sunderbans.jpg", title: "Sundarbans Mangrove Safari", state: "West Bengal", code: "WB", tier: "Tier 4" }
+    ];
+
+    const WHATSAPP_NUMBER = "919347946026";
+    const TIER_MILESTONES = {
+      "Tier 1": { code: "T1", label: "LIVE NOW", target: "Operational" },
+      "Tier 2": { code: "T2", label: "NAVRATRI 2027", target: "Navratri 2027" },
+      "Tier 3": { code: "T3", label: "JAN 2028", target: "January 2028" },
+      "Tier 4": { code: "T4", label: "NAVRATRI 2029", target: "Navratri 2029" }
+    };
+
+    let activeTier = "ALL";
+
+    function filterByTier(tier) {
+      activeTier = tier;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tier === tier);
+      });
+      renderRoutes();
+    }
+
+    function renderRoutes() {
+      const query = document.getElementById("routeSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("routesGrid");
+
+      const filtered = PAN_INDIA_ROUTES.filter((item) => {
+        const matchesTier = activeTier === "ALL" || item.tier === activeTier;
+        const matchesQuery =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.state.toLowerCase().includes(query) ||
+          item.file.toLowerCase().includes(query);
+        return matchesTier && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#94a3b8; grid-column:1/-1;">No matching routes found. Try searching another city or state.</p>`;
+        return;
+      }
+grid.innerHTML = filtered.map((route) => {
+        const isLive = route.tier === "Tier 1";
+        const meta = TIER_MILESTONES[route.tier];
+        const badgeClass = isLive ? "badge-live" : "badge-upcoming";
+        const badgeText = isLive
+          ? "✅ TIER 1 • LIVE BOOKING"
+          : `🕒 ${route.tier.toUpperCase()} • ${meta.label}`;
+
+        const routingTag = isLive
+          ? `[SR-${meta.code}-${route.code} | TOURS | CUSTOMER]`
+          : `[SR-${meta.code}-${route.code} | TOURS-WAITLIST | CUSTOMER]`;
+
+        const waMessage = isLive
+          ? `${routingTag} Hi SaahiRides! I want a quote for Hyderabad → ${route.title} (${route.state}).`
+          : `${routingTag} Hi SaahiRides! Please notify me for ${route.tier} (${meta.target}) launch updates: Hyderabad → ${route.title} (${route.state}).`;
+
+        const waUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+        const safeImgSrc = `pan-india/${encodeURIComponent(route.file)}`;
+
+        return `
+          <article class="route-card">
+            <div>
+              <img src="${safeImgSrc}" alt="Hyderabad to ${route.title}" loading="lazy" onerror="this.closest('.route-card').style.display='none'" />
+              <div class="route-body">
+                <span class="status-badge ${badgeClass}">${badgeText}</span>
+                <div class="route-title">Hyderabad → ${route.title}</div>
+                <div class="route-fleet">
+                  <strong>${route.state}</strong> • Sedan • Ertiga • Innova Crysta • Urbania
+                </div>
+              </div>
+            </div>
+            <div style="padding: 0 14px 14px;">
+              <a href="${waUrl}" target="_blank" rel="noopener" class="wa-btn ${isLive ? "" : "upcoming-btn"}">
+                ${isLive ? "Get Instant Quote on WhatsApp" : `Notify Me (${meta.target})`}
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderRoutes();
+  </script>
+</body>
+</html>
