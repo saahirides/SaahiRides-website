@@ -217,13 +217,12 @@
     });
   }
 
-  const waBase = ['https:/', 'wa.me', '919347946026'].join('/');
+ const waBase = ['https:/', 'wa.me', '919347946026'].join('/');
   const waBookBtn = document.getElementById('stWaBook');
   if (waBookBtn) {
     const waText = '[SR-T1-' + stateCode + ' | MOBILITY | CUSTOMER] Hi SaahiRides! I want to book a ride in ' + stateLabel.replace(' State Operations', '') + '.';
     waBookBtn.href = waBase + '?text=' + encodeURIComponent(waText);
   }
-
   if (pkgGrid && info.packages) {
     pkgGrid.innerHTML = info.packages.map(function (p) {
       const pkgWa = '[SR-T1-' + code + ' | TOURS | CUSTOMER] Hi SaahiRides! I want a quote for ' + p.title + ' (' + info.name + ').';
