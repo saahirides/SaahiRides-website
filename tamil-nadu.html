@@ -276,10 +276,8 @@
       if (titleEl) titleEl.textContent = info.titleEn;
       if (ceoMsg) ceoMsg.textContent = info.ceoEn;
     });
-    btnReg.addEventListener("click", function () {
-      btnReg.classList.add("active");
-      btnEn.classList.remove("active");
-      btnReg.addEventListener("click", function () {
+    
+     btnReg.addEventListener("click", function () {
       btnReg.classList.add("active");
       btnEn.classList.remove("active");
       if (titleEl) titleEl.textContent = info.titleReg;
