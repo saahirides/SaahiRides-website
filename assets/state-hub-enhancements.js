@@ -335,7 +335,7 @@
     telangana: {
       title: "Telangana Regional Hub — Hyderabad & Warangal",
       badge: "ACTIVE CORE HUB",
-      img: "assets/fleet-hub/hub-hyderabad-coreoffice.jpg",
+      img: "assets/fleet-hub/hub-hyderabad-coreoffice.jpeg", // change to .png if saved as .png
       desc: "24×7 Nagaram HQ dispatch, Sawari & Premium cabs, and intercity luxury coaches across Telangana."
     },
     andhra: {
