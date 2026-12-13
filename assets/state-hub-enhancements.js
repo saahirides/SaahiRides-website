@@ -450,3 +450,38 @@
     document.body.appendChild(section);
   }
 })();
+(function memberNavbarGate() {
+  var isHome = window.location.pathname === "/" || window.location.pathname.endsWith("index.html");
+
+  // Checks if you or a registered member is logged in (via localStorage/sessionStorage or ?admin=1)
+  function isFullMember() {
+    if (window.location.search.indexOf("admin=1") !== -1) {
+      localStorage.setItem("saahi_full_member", "true");
+    }
+    return (
+      localStorage.getItem("saahi_full_member") === "true" ||
+      localStorage.getItem("saahiUser") !== null ||
+      localStorage.getItem("saahi_logged_in") === "true" ||
+      sessionStorage.getItem("saahi_logged_in") === "true"
+    );
+  }
+
+  document.querySelectorAll("header nav a, nav a").forEach(function (link) {
+    var href = link.getAttribute("href");
+    if (!href || !href.startsWith("#") || href.length <= 1) return;
+
+    link.addEventListener("click", function (e) {
+      if (isFullMember()) {
+        // Full Member / Owner: unlock and jump straight to the section
+        if (!isHome) {
+          e.preventDefault();
+          window.location.href = "index.html" + href;
+        }
+      } else {
+        // Guest Visitor: block navigation and show Full Members notice
+        e.preventDefault();
+        alert("🔒 Visible only for Full Members. Please Login or Register as a SaahiRides Member to access " + link.textContent.trim() + ".");
+      }
+    });
+  });
+})();
