@@ -328,3 +328,116 @@
     });
   });
 })();
+(function injectStateFleetShowcase() {
+  const path = window.location.pathname.toLowerCase();
+
+  const STATE_HUBS = {
+    telangana: {
+      title: "Telangana Regional Hub — Hyderabad & Warangal",
+      badge: "ACTIVE CORE HUB",
+      img: "assets/fleet-hub/hub-hyderabad-coreoffice.jpg",
+      desc: "24×7 Nagaram HQ dispatch, Sawari & Premium cabs, and intercity luxury coaches across Telangana."
+    },
+    andhra: {
+      title: "Andhra Pradesh Hub — Amaravati, Vijayawada & Tirupati",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-andhra-vijayawada.jpeg",
+      desc: "Tirupati & Srisailam darshan coaches, Vijayawada temple tours, and Hyderabad–AP express sleepers."
+    },
+    karnataka: {
+      title: "Karnataka Hub — Bengaluru & Mysuru",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-karnataka-bengaluru.jpeg",
+      desc: "Overnight Hyderabad–Bengaluru luxury AC sleepers, BLR airport transfers, and Mysuru family packages."
+    },
+    tamil: {
+      title: "Tamil Nadu Hub — Chennai & Temple Circuits",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-tamilnadu-chennai.jpeg",
+      desc: "South Indian temple circuits, intercity sleepers, and executive airport & city transfers."
+    },
+    kerala: {
+      title: "Kerala Hub — Thiruvananthapuram & Kochi",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-kerala-trivandrum.jpeg",
+      desc: "Sabarimala seasonal group coaches, Kerala holiday packages, and outstation cab rentals."
+    },
+    goa: {
+      title: "Goa Coastal Hub — Panaji & Airport Transfers",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-goa-panaji.jpeg",
+      desc: "Hyderabad–Goa & Pune–Goa AC sleeper coaches, Mopa/Dabolim airport pickups, and coastal tours."
+    },
+    maharashtra: {
+      title: "Maharashtra Hub — Pune, Mumbai & Shirdi",
+      badge: "HUB COMING SOON • FLEET ACTIVE",
+      img: "assets/fleet-hub/hub-maharashtra-pune.jpeg",
+      desc: "Shirdi pilgrimage coaches, Pune–Mumbai–Hyderabad express sleepers, and corporate fleet bookings."
+    }
+  };
+
+  let activeHub = null;
+  if (path.includes("telangana")) activeHub = STATE_HUBS.telangana;
+  else if (path.includes("andhra")) activeHub = STATE_HUBS.andhra;
+  else if (path.includes("karnataka")) activeHub = STATE_HUBS.karnataka;
+  else if (path.includes("tamil")) activeHub = STATE_HUBS.tamil;
+  else if (path.includes("kerala")) activeHub = STATE_HUBS.kerala;
+  else if (path.includes("goa")) activeHub = STATE_HUBS.goa;
+  else if (path.includes("maharashtra")) activeHub = STATE_HUBS.maharashtra;
+
+  if (!activeHub) return;
+
+  const FLEET_EXTERIOR = [
+    {
+      title: "Luxury AC Sleeper Coach — Flagship Exterior",
+      badge: "PAN-INDIA FLEET",
+      img: "assets/fleet-hub/saahirides-blackgreen-bus-.jpeg",
+      desc: "Multi-axle luxury AC sleeper & seater coaches with GPS tracking, zero surge pricing, and verified Brand Ambassadors."
+    }
+  ];
+
+  const INTERIOR_GALLERY = Array.from({ length: 10 }, (_, i) => ({
+    title: "Luxury Coach & Cabin Interior — View " + (i + 1),
+    badge: "QUIET CABIN INTERIOR",
+    img: "assets/fleet-hub/bus-fleet-interior" + (i + 1) + ".jpeg",
+    desc: "Ambient LED lighting, plush leather seating & sleeper berths, personal screens, and climate-controlled comfort."
+  }));
+
+  const cards = [activeHub, ...FLEET_EXTERIOR, ...INTERIOR_GALLERY];
+  const section = document.createElement("section");
+  section.id = "state-fleet-showcase";
+  section.style.cssText = "padding: 40px 20px; background: #06122e; color: #fff; border-top: 1px solid rgba(255,215,0,0.25);";
+
+  section.innerHTML =
+    '<div style="max-width: 1180px; margin: 0 auto;">' +
+      '<div style="text-align: center; margin-bottom: 28px;">' +
+        '<span style="color: #ffd700; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px;">Regional Hub &amp; Luxury Fleet</span>' +
+        '<h2 style="font-size: 26px; margin: 8px 0; color: #ffd700;">State Dispatch Hub &amp; Luxury Coach Gallery</h2>' +
+      '</div>' +
+      '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">' +
+        cards.map(function (card) {
+          var waUrl = "https://wa.me" + encodeURIComponent("Hi SaahiRides, I want to enquire about " + card.title);
+          return (
+            '<div style="background: #0b1c3d; border: 1px solid rgba(255,215,0,0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">' +
+              '<img src="' + card.img + '" alt="' + card.title + '" style="width: 100%; height: 190px; object-fit: cover; display: block;" />' +
+              '<div style="padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">' +
+                '<div>' +
+                  '<span style="font-size: 11px; color: #ffd700; font-weight: 800; text-transform: uppercase;">' + card.badge + '</span>' +
+                  '<h3 style="margin: 6px 0 8px; font-size: 17px; color: #fff;">' + card.title + '</h3>' +
+                  '<p style="margin: 0 0 14px; color: #dbe4f4; font-size: 13.5px; line-height: 1.45;">' + card.desc + '</p>' +
+                '</div>' +
+                '<a href="' + waUrl + '" target="_blank" rel="noopener" style="display: inline-block; text-align: center; background: linear-gradient(100deg,#D4AF37,#FFE66D); color: #06122E; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;">Book on WhatsApp</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("") +
+      '</div>' +
+    '</div>';
+
+  const footer = document.querySelector("footer");
+  if (footer && footer.parentNode) {
+    footer.parentNode.insertBefore(section, footer);
+  } else {
+    document.body.appendChild(section);
+  }
+})();
