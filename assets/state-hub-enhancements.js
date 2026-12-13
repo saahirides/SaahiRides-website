@@ -335,7 +335,7 @@
     telangana: {
       title: "Telangana Regional Hub — Hyderabad & Warangal",
       badge: "ACTIVE CORE HUB",
-      img: "assets/fleet-hub/hub-hyderabad-coreoffice.jpeg", // change to .png if saved as .png
+      img: "assets/fleet-hub/hub-hyderabad-coreoffice.jpeg",
       desc: "24×7 Nagaram HQ dispatch, Sawari & Premium cabs, and intercity luxury coaches across Telangana."
     },
     andhra: {
@@ -387,14 +387,21 @@
 
   if (!activeHub) return;
 
-  const FLEET_EXTERIOR = [
+  const FLAGSHIP_EXTERIOR = [
     {
-      title: "Luxury AC Sleeper Coach — Flagship Exterior",
+      title: "Luxury AC Sleeper Coach — Flagship Black & Green",
       badge: "PAN-INDIA FLEET",
       img: "assets/fleet-hub/saahirides-blackgreen-bus-.jpeg",
       desc: "Multi-axle luxury AC sleeper & seater coaches with GPS tracking, zero surge pricing, and verified Brand Ambassadors."
     }
   ];
+
+  const EXTERIOR_GALLERY = Array.from({ length: 19 }, (_, i) => ({
+    title: "Multi-Axle Luxury Coach — Fleet Model " + (i + 1),
+    badge: "LUXURY VOLVO-TYPE FLEET",
+    img: "assets/fleet-hub/bus-fleet-exterior" + (i + 1) + ".jpeg",
+    desc: "Air-suspension multi-axle luxury AC sleeper and push-back seater coaches for intercity, airport, and pilgrimage routes."
+  }));
 
   const INTERIOR_GALLERY = Array.from({ length: 10 }, (_, i) => ({
     title: "Luxury Coach & Cabin Interior — View " + (i + 1),
@@ -403,7 +410,7 @@
     desc: "Ambient LED lighting, plush leather seating & sleeper berths, personal screens, and climate-controlled comfort."
   }));
 
-  const cards = [activeHub, ...FLEET_EXTERIOR, ...INTERIOR_GALLERY];
+  const cards = [activeHub, ...FLAGSHIP_EXTERIOR, ...EXTERIOR_GALLERY, ...INTERIOR_GALLERY];
   const section = document.createElement("section");
   section.id = "state-fleet-showcase";
   section.style.cssText = "padding: 40px 20px; background: #06122e; color: #fff; border-top: 1px solid rgba(255,215,0,0.25);";
@@ -412,14 +419,14 @@
     '<div style="max-width: 1180px; margin: 0 auto;">' +
       '<div style="text-align: center; margin-bottom: 28px;">' +
         '<span style="color: #ffd700; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px;">Regional Hub &amp; Luxury Fleet</span>' +
-        '<h2 style="font-size: 26px; margin: 8px 0; color: #ffd700;">State Dispatch Hub &amp; Luxury Coach Gallery</h2>' +
+        '<h2 style="font-size: 26px; margin: 8px 0; color: #ffd700;">State Dispatch Hub &amp; Complete Luxury Fleet Gallery</h2>' +
       '</div>' +
       '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">' +
         cards.map(function (card) {
           var waUrl = "https://wa.me" + encodeURIComponent("Hi SaahiRides, I want to enquire about " + card.title);
           return (
             '<div style="background: #0b1c3d; border: 1px solid rgba(255,215,0,0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">' +
-              '<img src="' + card.img + '" alt="' + card.title + '" style="width: 100%; height: 190px; object-fit: cover; display: block;" />' +
+              '<img src="' + card.img + '" alt="' + card.title + '" loading="lazy" style="width: 100%; height: 190px; object-fit: cover; display: block;" />' +
               '<div style="padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">' +
                 '<div>' +
                   '<span style="font-size: 11px; color: #ffd700; font-weight: 800; text-transform: uppercase;">' + card.badge + '</span>' +
