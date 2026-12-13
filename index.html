@@ -1676,6 +1676,35 @@ body.sos-dialog-open{overflow:hidden}
 })();
 </script>
 
+
+
+
+
+
+<script id="saahi-daily-news-feed">
+(function(){
+  var target=document.getElementById('saahi-live-flash-text');
+  if(!target)return;
+  var today=new Date().toLocaleDateString('en-CA');
+  var feed='https://news.google.com/rss/search?q=Hyderabad+OR+Telangana+OR+India+mobility+OR+transport&hl=en-IN&gl=IN&ceid=IN:en';
+  var cacheKey='saahi_daily_news_v1';
+  function show(items){
+    var labels=items.slice(0,7).map(function(item){return item.title;}).filter(Boolean);
+    target.textContent=labels.length?labels.join('  ·  ')+'  ·  ':'Today’s headlines are temporarily unavailable  ·  ';
+    var link=document.createElement('a');link.href='news-desk.html';link.textContent='Open News Desk →';target.appendChild(link);
+  }
+  try{var cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&cached.date===today&&Array.isArray(cached.items)&&cached.items.length)show(cached.items);}catch(e){}
+  var api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);
+  fetch(api,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('News feed request failed');return r.json();}).then(function(data){
+    if(!data||data.status!=='ok'||!Array.isArray(data.items)||!data.items.length)throw new Error('No current headlines');
+    var items=data.items.slice(0,10).map(function(item){return {title:String(item.title||'').replace(/\s+/g,' ').trim()};}).filter(function(item){return item.title;});
+    if(!items.length)throw new Error('No usable headlines');
+    try{localStorage.setItem(cacheKey,JSON.stringify({date:today,items:items}));}catch(e){}
+    show(items);
+  }).catch(function(){try{var f=JSON.parse(localStorage.getItem(cacheKey)||'null');if(!(f&&f.date===today&&f.items&&f.items.length))show([]);}catch(e){show([]);}});
+})();
+</script>
+
 <section id="state-hubs" style="padding: 48px 20px; background: #06122e; color: #ffffff; border-top: 1px solid rgba(255, 215, 0, 0.25);">
   <div style="max-width: 1120px; margin: 0 auto;">
     <div style="text-align: center; margin-bottom: 32px;">
@@ -1767,33 +1796,7 @@ body.sos-dialog-open{overflow:hidden}
   </div>
 </section>
 
-
-
-
-<script id="saahi-daily-news-feed">
-(function(){
-  var target=document.getElementById('saahi-live-flash-text');
-  if(!target)return;
-  var today=new Date().toLocaleDateString('en-CA');
-  var feed='https://news.google.com/rss/search?q=Hyderabad+OR+Telangana+OR+India+mobility+OR+transport&hl=en-IN&gl=IN&ceid=IN:en';
-  var cacheKey='saahi_daily_news_v1';
-  function show(items){
-    var labels=items.slice(0,7).map(function(item){return item.title;}).filter(Boolean);
-    target.textContent=labels.length?labels.join('  ·  ')+'  ·  ':'Today’s headlines are temporarily unavailable  ·  ';
-    var link=document.createElement('a');link.href='news-desk.html';link.textContent='Open News Desk →';target.appendChild(link);
-  }
-  try{var cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&cached.date===today&&Array.isArray(cached.items)&&cached.items.length)show(cached.items);}catch(e){}
-  var api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed);
-  fetch(api,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('News feed request failed');return r.json();}).then(function(data){
-    if(!data||data.status!=='ok'||!Array.isArray(data.items)||!data.items.length)throw new Error('No current headlines');
-    var items=data.items.slice(0,10).map(function(item){return {title:String(item.title||'').replace(/\s+/g,' ').trim()};}).filter(function(item){return item.title;});
-    if(!items.length)throw new Error('No usable headlines');
-    try{localStorage.setItem(cacheKey,JSON.stringify({date:today,items:items}));}catch(e){}
-    show(items);
-  }).catch(function(){try{var f=JSON.parse(localStorage.getItem(cacheKey)||'null');if(!(f&&f.date===today&&f.items&&f.items.length))show([]);}catch(e){show([]);}});
-})();
-</script>
-
+  
 <section class="saahi-charter-section" id="passenger-promise-home" aria-labelledby="passenger-promise-home-title">
   <div class="saahi-charter-inner">
     <div class="saahi-charter-header">
