@@ -422,11 +422,13 @@
         '<h2 style="font-size: 26px; margin: 8px 0; color: #ffd700;">State Dispatch Hub &amp; Complete Luxury Fleet Gallery</h2>' +
       '</div>' +
       '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">' +
-        cards.map(function (card) {
+       cards.map(function (card) {
           var waUrl = "https://wa.me" + encodeURIComponent("Hi SaahiRides, I want to enquire about " + card.title);
           return (
             '<div style="background: #0b1c3d; border: 1px solid rgba(255,215,0,0.35); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;">' +
-              '<img src="' + card.img + '" alt="' + card.title + '" loading="lazy" style="width: 100%; height: 190px; object-fit: cover; display: block;" />' +
+              '<img src="' + card.img + '" alt="' + card.title + '" loading="lazy" ' +
+              'onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src.replace(/\\.jpeg$/,\'.jpg\');}else{this.closest(\'div[style*=background]\').style.display=\'none\';}" ' +
+              'style="width: 100%; height: 190px; object-fit: cover; display: block;" />' +
               '<div style="padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">' +
                 '<div>' +
                   '<span style="font-size: 11px; color: #ffd700; font-weight: 800; text-transform: uppercase;">' + card.badge + '</span>' +
