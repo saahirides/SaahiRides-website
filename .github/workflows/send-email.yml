@@ -1,0 +1,33 @@
+name: send email
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: 'To email'
+        required: true
+        default: 'subodh.dandapat@gmail.com'
+      subject:
+        description: 'Subject'
+        required: true
+        default: 'Test from SaahiRides'
+      body:
+        description: 'Message'
+        required: true
+        default: 'Hello, this is a test email from SaahiRides.'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send mail
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.EMAIL_USER }}
+          password: ${{ secrets.EMAIL_PASS }}
+          subject: ${{ inputs.subject }}
+          to: ${{ inputs.to }}
+          from: SaahiRides <${{ secrets.EMAIL_USER }}>
+          body: ${{ inputs.body }}
