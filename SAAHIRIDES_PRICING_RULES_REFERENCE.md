@@ -21,7 +21,7 @@
 | Vehicle | Standard | Express | Super Fast |
 |---|---:|---:|---:|
 | Bike | ₹10/km | ₹12/km | ₹13/km |
-| Scooty | ₹12/km | ₹13.50/km | ₹15/km |
+| Scooty (up to 125cc) | ₹12/km | ₹13.50/km | Not applicable |
 | Scooty EV | **Single rate: ₹16/km** | Not applicable | Not applicable |
 | Auto Rickshaw | ₹16.50/km | ₹17.50/km | ₹19/km |
 | Electric Auto Rickshaw | **Single rate: ₹19/km** | Not applicable | Not applicable |

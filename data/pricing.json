@@ -1,0 +1,50 @@
+{
+  "_readme": "Single source of truth for SaahiRides city rates and vehicle lists. Edit rates here; the homepage fare chart, Sawari vehicle list and fare estimator read this file. Rates are rupees per km. Keep in sync with SAAHIRIDES_PRICING_RULES_REFERENCE.md.",
+  "version": "2026-12-21",
+  "slabs": [
+    { "from": 0,  "to": 3,  "multiplier": 1 },
+    { "from": 3,  "to": 5,  "multiplier": 1.15 },
+    { "from": 5,  "to": 10, "multiplier": 1.25 },
+    { "from": 10, "to": 15, "multiplier": 1.5 },
+    { "from": 15, "to": 20, "multiplier": 1.75 },
+    { "from": 20, "to": 25, "multiplier": 2 },
+    { "from": 25, "to": 30, "multiplier": 2.25 }
+  ],
+  "chartDistances": [3, 5, 10, 15, 20, 25, 30],
+  "extendedCab": { "appliesToClasses": ["noac-cab", "ac-cab"], "upTo50Equivalent": 62.5, "perKmAfter50": 1.75, "maxKm": 100 },
+  "night": { "startHour": 21, "endHour": 6, "flatCharge": { "bike": 30, "scooty": 45, "auto": 60, "noac-cab": 75, "ac-cab": 95 } },
+  "groups": [
+    { "id": "bike", "name": "Bike", "icon": "🏍️", "class": "bike", "vehicles": [
+      { "id": "bike-standard",   "label": "Bike",       "estimatorLabel": "Bike Standard",   "tier": "Standard booking",   "rate": 10 },
+      { "id": "bike-express",    "label": "Bike Express",    "estimatorLabel": "Bike Express",    "tier": "Express booking",    "rate": 12 },
+      { "id": "bike-super-fast", "label": "Bike Super Fast", "estimatorLabel": "Bike Super Fast", "tier": "Super Fast booking", "rate": 13 }
+    ]},
+    { "id": "scooty", "name": "Scooty", "icon": "🛵", "class": "scooty", "vehicles": [
+      { "id": "scooty-standard",   "label": "Scooty",       "estimatorLabel": "Scooty Standard",   "tier": "Standard booking",   "rate": 12 },
+      { "id": "scooty-express",    "label": "Scooty Express",    "estimatorLabel": "Scooty Express",    "tier": "Express booking",    "rate": 13.5 },
+      { "id": "scooty-ev",         "label": "Scooty EV",         "estimatorLabel": "Scooty EV",         "tier": "Electric two-wheeler", "icon": "🌱", "rate": 16 }
+    ]},
+    { "id": "auto", "name": "Auto Rickshaw", "icon": "🛺", "class": "auto", "vehicles": [
+      { "id": "auto-standard",   "label": "Auto Rickshaw",  "sawariLabel": "Auto", "estimatorLabel": "Auto Standard",   "tier": "Standard booking",   "rate": 16.5 },
+      { "id": "auto-express",    "label": "Auto Express",    "estimatorLabel": "Auto Express",    "tier": "Express booking",    "rate": 17.5 },
+      { "id": "auto-super-fast", "label": "Auto Super Fast", "estimatorLabel": "Auto Super Fast", "tier": "Super Fast booking", "rate": 19 },
+      { "id": "ev-auto",         "label": "Electric Auto",   "sawariLabel": "EV Auto", "estimatorLabel": "Electric Auto", "tier": "Electric three-wheeler", "icon": "⚡", "rate": 19 }
+    ]},
+    { "id": "noac", "name": "Non-AC Cab", "icon": "🚘", "class": "noac-cab", "vehicles": [
+      { "id": "non-ac-standard",   "label": "Non-AC Cab",       "estimatorLabel": "Non-AC Cab Standard",   "tier": "Standard booking",   "rate": 19.5 },
+      { "id": "non-ac-express",    "label": "Non-AC Cab Express",    "estimatorLabel": "Non-AC Cab Express",    "tier": "Express booking",    "rate": 21 },
+      { "id": "non-ac-super-fast", "label": "Non-AC Cab Super Fast", "estimatorLabel": "Non-AC Cab Super Fast", "tier": "Super Fast booking", "rate": 22 }
+    ]},
+    { "id": "ac", "name": "AC Cab", "icon": "🚖", "class": "ac-cab", "vehicles": [
+      { "id": "ac-standard",   "label": "AC Cab",       "estimatorLabel": "AC Cab Standard",   "tier": "Standard booking",   "rate": 22.5 },
+      { "id": "ac-express",    "label": "AC Cab Express",    "estimatorLabel": "AC Cab Express",    "tier": "Express booking",    "rate": 24 },
+      { "id": "ac-super-fast", "label": "AC Cab Super Fast", "estimatorLabel": "AC Cab Super Fast", "tier": "Super Fast booking", "rate": 25 }
+    ]}
+  ],
+  "subscription": { "days": 30, "eligibleKm": [3, 5, 10, 15], "tripDiscount": 0.1, "routeLockFee": { "oneWay": 199, "bothWay": 299 } },
+  "outstation": [
+    { "vehicle": "Sedan", "oneWayPerKm": 18, "roundTripPerKm": 16 },
+    { "vehicle": "Ertiga", "oneWayPerKm": 22, "roundTripPerKm": 20 },
+    { "vehicle": "Innova/Crysta", "oneWayPerKm": 25, "roundTripPerKm": 24 }
+  ]
+}

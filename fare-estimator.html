@@ -129,7 +129,7 @@ footer{border-top:1px solid #ffffff12;padding:22px 4%;text-align:center;color:#8
             <option value="bike-standard" data-label="Bike Standard" data-rate="10" selected>Bike Standard · ₹10/km</option><option value="bike-express" data-label="Bike Express" data-rate="12">Bike Express · ₹12/km</option><option value="bike-super-fast" data-label="Bike Super Fast" data-rate="13">Bike Super Fast · ₹13/km</option>
           </select></label>
           <label class="vehicle-select-wrap">🛵 Scooty<select class="vehicle-category-select" id="vehicle-scooty" aria-label="Scooty options">
-            <option value="" disabled selected>Choose a scooty</option><option value="scooty-standard" data-label="Scooty Standard" data-rate="12">Scooty Standard · ₹12/km</option><option value="scooty-express" data-label="Scooty Express" data-rate="13.50">Scooty Express · ₹13.50/km</option><option value="scooty-super-fast" data-label="Scooty Super Fast" data-rate="15">Scooty Super Fast · ₹15/km</option><option value="scooty-ev" data-label="Scooty EV" data-rate="16">Scooty EV · ₹16/km</option>
+            <option value="" disabled selected>Choose a scooty</option><option value="scooty-standard" data-label="Scooty Standard" data-rate="12">Scooty Standard · ₹12/km</option><option value="scooty-express" data-label="Scooty Express" data-rate="13.50">Scooty Express · ₹13.50/km</option><option value="scooty-ev" data-label="Scooty EV" data-rate="16">Scooty EV · ₹16/km</option>
           </select></label>
           <label class="vehicle-select-wrap">🛺 Auto<select class="vehicle-category-select" id="vehicle-auto" aria-label="Auto options">
             <option value="" disabled selected>Choose an auto</option><option value="auto-standard" data-label="Auto Standard" data-rate="16.50">Auto Standard · ₹16.50/km</option><option value="auto-express" data-label="Auto Express" data-rate="17.50">Auto Express · ₹17.50/km</option><option value="auto-super-fast" data-label="Auto Super Fast" data-rate="19">Auto Super Fast · ₹19/km</option><option value="ev-auto" data-label="Electric Auto" data-rate="19">Electric Auto · ₹19/km</option>
@@ -310,10 +310,10 @@ routeButton.addEventListener('click',calculateRoute);document.querySelectorAll('
     var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
     return Number(parts.find(function(p){return p.type==='hour'}).value);
   }
-  function isNightTime(){var value=billPickupTime.value;if(!value||value.length<13)return null;var h=Number(value.slice(11,13));return h>=21||h<6}
+  function isNightTime(){var value=billPickupTime.value;if(!value||value.length<13)return null;var h=Number(value.slice(11,13));var P=window.SaahiPricing;if(P&&P.data)return P.isNightHour(h);return h>=21||h<6}
   function isCityCab(){return /^(Non-AC Cab|AC Cab)/i.test(selectedVehicle)}
-  function nightCharge(){if(isNightTime()!==true)return 0;if(/^Bike/i.test(selectedVehicle))return 30;if(/^Scooty/i.test(selectedVehicle))return 45;if(/^Auto|^Electric Auto/i.test(selectedVehicle))return 60;if(/^Non-AC Cab/i.test(selectedVehicle))return 75;if(/^AC Cab/i.test(selectedVehicle))return 95;return 0}
-  function extendedRateEquivalent(distance){if(distance<=30)return null;if(distance<=50)return 62.5;return 62.5+(distance-50)*1.75}
+  function nightCharge(){if(isNightTime()!==true)return 0;var P=window.SaahiPricing;if(P&&P.data){var cls=/^Bike/i.test(selectedVehicle)?'bike':/^Scooty/i.test(selectedVehicle)?'scooty':/^Auto|^Electric Auto/i.test(selectedVehicle)?'auto':/^Non-AC Cab/i.test(selectedVehicle)?'noac-cab':/^AC Cab/i.test(selectedVehicle)?'ac-cab':'';return P.nightCharge(cls);}if(/^Bike/i.test(selectedVehicle))return 30;if(/^Scooty/i.test(selectedVehicle))return 45;if(/^Auto|^Electric Auto/i.test(selectedVehicle))return 60;if(/^Non-AC Cab/i.test(selectedVehicle))return 75;if(/^AC Cab/i.test(selectedVehicle))return 95;return 0}
+  function extendedRateEquivalent(distance){var P=window.SaahiPricing;if(P&&P.data)return P.extendedEquivalent(distance);if(distance<=30)return null;if(distance<=50)return 62.5;return 62.5+(distance-50)*1.75}
   function istTimestamp(){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}).format(new Date())+' IST'}
   if(billPickupTime){if(!billPickupTime.value)billPickupTime.value=istLocalDateTime();billPickupTime.min=istLocalDateTime();}
   function billCustomer(){
@@ -323,6 +323,7 @@ routeButton.addEventListener('click',calculateRoute);document.querySelectorAll('
   }
   function applicableSlabs(distance,rate){
     var slabs=[{from:0,to:3,m:1},{from:3,to:5,m:1.15},{from:5,to:10,m:1.25},{from:10,to:15,m:1.5},{from:15,to:20,m:1.75},{from:20,to:25,m:2},{from:25,to:30,m:2.25}];
+    if(window.SaahiPricing&&SaahiPricing.data)slabs=SaahiPricing.data.slabs.map(function(x){return {from:x.from,to:x.to,m:x.multiplier};});
     if(distance>30&&isCityCab()){var equivalent=extendedRateEquivalent(distance);return [{label:'Extended city-cab billing · '+equivalent.toFixed(2)+' rate-equivalent km',amount:rate*equivalent}];}
     if(distance>30)return [];
     return slabs.filter(function(x){return distance>x.from}).map(function(x){
@@ -384,6 +385,7 @@ routeButton.addEventListener('click',calculateRoute);document.querySelectorAll('
       '\nFinal amount: ₹'+(onDemand+charge)+'\nNo surge pricing; no undisclosed extras.';
   }
   function calculateFare(distance, rate){
+    if(window.SaahiPricing&&SaahiPricing.data)return SaahiPricing.cityFare(distance,rate);
     var total = 0;
     if(distance <= 3){ total = rate * distance; }
     else {
@@ -479,6 +481,7 @@ routeButton.addEventListener('click',calculateRoute);document.querySelectorAll('
 })();
 </script>
 
+<script src="assets/saahi-pricing.js" defer></script>
 <script id="saahi-custom-vehicle-picker">
 (function(){
  var selects=Array.prototype.slice.call(document.querySelectorAll('.vehicle-category-select'));if(!selects.length)return;
