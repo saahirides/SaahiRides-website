@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SaahiRides · Price Control (Super Admin)</title>
+<style>
+  :root{--bg:#06122e;--card:#0f2247;--line:#24407a;--ink:#f1f5f9;--mute:#9fb3d9;--gold:#ffd24d;--ok:#22c55e;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:18px 14px;text-align:center;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:1.3rem;color:var(--gold)}
+  header p{margin:.3rem 0 0;color:var(--mute);font-size:.85rem}
+  main{max-width:900px;margin:0 auto;padding:14px;display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  h2{margin:0 0 10px;font-size:1.05rem;color:var(--gold)}
+  h3{margin:12px 0 6px;font-size:.95rem}
+  label{display:grid;gap:4px;font-size:.8rem;color:var(--mute)}
+  input{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#06122e;color:var(--ink);width:100%}
+  input:focus{outline:2px solid var(--gold);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #1a3262}
+  .row:last-child{border-bottom:0}
+  .row span small{display:block;color:var(--mute)}
+  .changed input{border-color:var(--gold);background:#2a2406}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer}
+  .primary{background:var(--gold);color:#1b1500}
+  .ghost{background:#1a3262;color:var(--ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .bar{display:flex;gap:10px;flex-wrap:wrap}
+  .msg{padding:10px 12px;border-radius:10px;font-size:.9rem;margin:8px 0}
+  .msg.ok{background:#052e16;color:#86efac}.msg.bad{background:#3b0a0a;color:#fecaca}.msg.info{background:#10244d;color:var(--mute)}
+  #editor{display:grid;gap:14px}
+  .hidden{display:none!important}
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th,td{padding:6px 5px;text-align:right;border-bottom:1px solid #1a3262;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  .scroll{overflow-x:auto}
+  ul.diff{margin:6px 0;padding-left:18px}
+  ul.diff li{margin:3px 0}
+  .old{color:var(--bad);text-decoration:line-through}.new{color:var(--ok);font-weight:700}
+  .hist{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #1a3262;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>SaahiRides Price Control</h1>
+  <p>Super Admin only · one change updates the website, fare estimator, app and tariff guide</p>
+</header>
+
+<main>
+  <section class="card" id="auth">
+    <h2>Super Admin sign-in</h2>
+    <div class="grid2">
+      <label>Email<input id="email" type="email" autocomplete="username"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+    </div>
+    <div class="bar" style="margin-top:12px"><button class="primary" id="signin">Sign in</button></div>
+    <div id="authMsg" class="msg info">Only the account marked <b>owner</b> in your admin records can change prices. Everyone else can only view them on the public site.</div>
+  </section>
+
+  <div id="editor" class="hidden">
+    <section class="card">
+      <div class="bar" style="justify-content:space-between;align-items:center">
+        <div><b id="who"></b><div id="srcInfo" style="color:var(--mute);font-size:.8rem"></div></div>
+        <button class="ghost" id="signout">Sign out</button>
+      </div>
+    </section>
+
+    <section class="card"><h2>1 · Vehicle rates (₹ per km)</h2><div id="rates"></div></section>
+    <section class="card"><h2>2 · Distance slabs (multiplier on the base rate)</h2><div id="slabs"></div></section>
+    <section class="card"><h2>3 · Night charge</h2>
+      <div class="grid2">
+        <label>Starts at hour (0–23)<input type="number" id="nStart" min="0" max="23" step="1"></label>
+        <label>Ends at hour (0–23)<input type="number" id="nEnd" min="0" max="23" step="1"></label>
+      </div>
+      <h3>Flat night charge (₹)</h3><div id="nightFlat"></div>
+    </section>
+    <section class="card"><h2>4 · 30-day subscription</h2>
+      <div class="grid2">
+        <label>Trip-fare discount (%)<input type="number" id="subDisc" min="0" max="50" step="0.5"></label>
+        <label>Route-Lock fee, one-way (₹)<input type="number" id="rlOne" min="0" step="1"></label>
+        <label>Route-Lock fee, both-way (₹)<input type="number" id="rlBoth" min="0" step="1"></label>
+      </div>
+    </section>
+    <section class="card"><h2>5 · Long city-cab trips (30–100 km)</h2>
+      <div class="grid2">
+        <label>Rate-equivalent km up to 50 km<input type="number" id="ext50" min="0" step="0.25"></label>
+        <label>Extra rate-equivalent km per km after 50<input type="number" id="extAfter" min="0" step="0.05"></label>
+      </div>
+    </section>
+    <section class="card"><h2>6 · Outstation (₹ per km)</h2><div id="outstation"></div></section>
+
+    <section class="card"><h2>Live preview — fare for the distances shown on the website</h2><div class="scroll" id="preview"></div></section>
+
+    <section class="card">
+      <h2>Review &amp; publish</h2>
+      <div id="diff" class="msg info">No changes yet.</div>
+      <div id="pubMsg"></div>
+      <div class="bar">
+        <button class="primary" id="publish" disabled>Publish to all pages</button>
+        <button class="ghost" id="reset" disabled>Discard changes</button>
+        <button class="ghost" id="backup">Download backup</button>
+      </div>
+    </section>
+
+    <section class="card"><h2>Recent price versions</h2>
+      <div id="hist" class="msg info">Loading…</div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/saahi-pricing.js"></script>
+<script>
+(function(){
+  'use strict';
+  var URL_='https://uzwubbzlytqqewqibobr.supabase.co', KEY='sb_publishable_AKz39xiMSvpcrkowSFJ1EQ_6yo5cCOq';
+  var $=function(id){return document.getElementById(id)};
+  var client=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  var P=window.SaahiPricing, loaded=null, draft=null, user=null;
+  var CLASS_NAMES={bike:'Bike',scooty:'Scooty','auto':'Auto / Electric Auto','noac-cab':'Non-AC Cab','ac-cab':'AC Cab'};
+
+  function clone(o){return JSON.parse(JSON.stringify(o))}
+  function say(el,kind,text){el.className='msg '+kind;el.textContent=text}
+  function num(v){var n=parseFloat(v);return isFinite(n)?n:NaN}
+  function money(n){return '₹'+(Number.isInteger(n)?n:n.toFixed(2))}
+
+  /* ---------- sign-in: owner (Super Admin) only ---------- */
+  async function checkOwner(session){
+    user=session.user;
+    var r=await client.from('admin_users').select('role,active').eq('user_id',user.id).maybeSingle();
+    if(r.error||!r.data||!r.data.active||r.data.role!=='owner'){
+      await client.auth.signOut();
+      say($('authMsg'),'bad','This account is not the Super Admin, so it cannot change prices.');
+      return false;
+    }
+    return true;
+  }
+  $('signin').onclick=async function(){
+    var b=$('signin');b.disabled=true;say($('authMsg'),'info','Signing in…');
+    try{
+      var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+      if(r.error) throw r.error;
+      if(await checkOwner(r.data.session)) await openEditor();
+    }catch(e){say($('authMsg'),'bad',e.message||'Sign-in failed')}
+    b.disabled=false;$('password').value='';
+  };
+  $('signout').onclick=async function(){await client.auth.signOut();location.reload()};
+  client.auth.getSession().then(async function(r){
+    if(r.data&&r.data.session&&await checkOwner(r.data.session)) openEditor();
+  });
+
+  /* ---------- load ---------- */
+  async function openEditor(){
+    $('auth').classList.add('hidden');$('editor').classList.remove('hidden');
+    $('who').textContent='Signed in as Super Admin · '+(user.email||'');
+    var src;
+    try{var r=await P.fetchRemote();loaded=r.value;src='Live prices from database · version '+r.version+' · saved '+new Date(r.updatedAt).toLocaleString('en-IN');}
+    catch(e){loaded=await P.fetchFile();src='No saved version in the database yet — showing the built-in price file. Your first publish creates version 1.';}
+    $('srcInfo').textContent=src;
+    draft=clone(loaded);render();loadHistory();
+  }
+
+  /* ---------- render form ---------- */
+  function rowHtml(label,sub,id,val,step){
+    return '<div class="row" data-id="'+id+'"><span>'+label+(sub?'<small>'+sub+'</small>':'')+'</span><input type="number" step="'+(step||'0.5')+'" min="0" value="'+val+'" data-bind="'+id+'"></div>';
+  }
+  function render(){
+    var h='';
+    draft.groups.forEach(function(g,gi){
+      h+='<h3>'+g.icon+' '+g.name+'</h3>';
+      g.vehicles.forEach(function(v,vi){h+=rowHtml(v.label,v.tier,'rate.'+gi+'.'+vi,v.rate)});
+    });
+    $('rates').innerHTML=h;
+    $('slabs').innerHTML=draft.slabs.map(function(s,i){return rowHtml(s.from+' – '+s.to+' km','', 'slab.'+i, s.multiplier,'0.05')}).join('');
+    $('nightFlat').innerHTML=Object.keys(draft.night.flatCharge).map(function(k){return rowHtml(CLASS_NAMES[k]||k,'','night.'+k,draft.night.flatCharge[k],'5')}).join('');
+    $('nStart').value=draft.night.startHour;$('nEnd').value=draft.night.endHour;
+    $('subDisc').value=+(draft.subscription.tripDiscount*100).toFixed(2);
+    $('rlOne').value=draft.subscription.routeLockFee.oneWay;$('rlBoth').value=draft.subscription.routeLockFee.bothWay;
+    $('ext50').value=draft.extendedCab.upTo50Equivalent;$('extAfter').value=draft.extendedCab.perKmAfter50;
+    $('outstation').innerHTML=draft.outstation.map(function(o,i){
+      return rowHtml(o.vehicle+' — one-way','','os1.'+i,o.oneWayPerKm,'0.5')+rowHtml(o.vehicle+' — round trip','','os2.'+i,o.roundTripPerKm,'0.5');}).join('');
+    refresh();
+  }
+
+  /* ---------- read form into draft ---------- */
+  function setByBind(id,val){
+    var p=id.split('.');
+    if(p[0]==='rate')draft.groups[+p[1]].vehicles[+p[2]].rate=val;
+    else if(p[0]==='slab')draft.slabs[+p[1]].multiplier=val;
+    else if(p[0]==='night')draft.night.flatCharge[p[1]]=val;
+    else if(p[0]==='os1')draft.outstation[+p[1]].oneWayPerKm=val;
+    else if(p[0]==='os2')draft.outstation[+p[1]].roundTripPerKm=val;
+  }
+  document.addEventListener('input',function(e){
+    var t=e.target; if(!draft||t.tagName!=='INPUT')return;
+    var v=num(t.value);
+    if(t.dataset.bind){setByBind(t.dataset.bind,v)}
+    else if(t.id==='nStart')draft.night.startHour=v;
+    else if(t.id==='nEnd')draft.night.endHour=v;
+    else if(t.id==='subDisc')draft.subscription.tripDiscount=v/100;
+    else if(t.id==='rlOne')draft.subscription.routeLockFee.oneWay=v;
+    else if(t.id==='rlBoth')draft.subscription.routeLockFee.bothWay=v;
+    else if(t.id==='ext50')draft.extendedCab.upTo50Equivalent=v;
+    else if(t.id==='extAfter')draft.extendedCab.perKmAfter50=v;
+    else return;
+    refresh();
+  });
+
+  /* ---------- diff / validation / preview ---------- */
+  function flatten(d){
+    var m=[];
+    d.groups.forEach(function(g){g.vehicles.forEach(function(v){m.push(['Rate · '+v.label,v.rate,'₹','/km'])})});
+    d.slabs.forEach(function(s){m.push(['Slab '+s.from+'–'+s.to+' km multiplier',s.multiplier,'','×'])});
+    Object.keys(d.night.flatCharge).forEach(function(k){m.push(['Night charge · '+(CLASS_NAMES[k]||k),d.night.flatCharge[k],'₹',''])});
+    m.push(['Night starts (hour)',d.night.startHour,'','']);m.push(['Night ends (hour)',d.night.endHour,'','']);
+    m.push(['Subscription discount',+(d.subscription.tripDiscount*100).toFixed(2),'','%']);
+    m.push(['Route-Lock one-way',d.subscription.routeLockFee.oneWay,'₹','']);m.push(['Route-Lock both-way',d.subscription.routeLockFee.bothWay,'₹','']);
+    m.push(['City-cab ≤50 km equivalent',d.extendedCab.upTo50Equivalent,'','']);m.push(['City-cab per km after 50',d.extendedCab.perKmAfter50,'','']);
+    d.outstation.forEach(function(o){m.push(['Outstation '+o.vehicle+' one-way',o.oneWayPerKm,'₹','/km']);m.push(['Outstation '+o.vehicle+' round trip',o.roundTripPerKm,'₹','/km'])});
+    return m;
+  }
+  function changes(){
+    var a=flatten(loaded),b=flatten(draft),out=[];
+    for(var i=0;i<a.length;i++) if(a[i][1]!==b[i][1]) out.push({label:a[i][0],from:a[i][1],to:b[i][1],pre:a[i][2],post:a[i][3]});
+    return out;
+  }
+  function problems(){
+    var p=[];
+    draft.groups.forEach(function(g){g.vehicles.forEach(function(v){if(!(v.rate>0&&v.rate<=500))p.push(v.label+': rate must be between ₹0 and ₹500 per km')})});
+    draft.slabs.forEach(function(s){if(!(s.multiplier>=0.5&&s.multiplier<=10))p.push('Slab '+s.from+'–'+s.to+': multiplier must be 0.5 to 10')});
+    var n=draft.night;
+    if(!(Number.isInteger(n.startHour)&&n.startHour>=0&&n.startHour<=23))p.push('Night start hour must be a whole number 0–23');
+    if(!(Number.isInteger(n.endHour)&&n.endHour>=0&&n.endHour<=23))p.push('Night end hour must be a whole number 0–23');
+    Object.keys(n.flatCharge).forEach(function(k){if(!(n.flatCharge[k]>=0&&n.flatCharge[k]<=1000))p.push('Night charge for '+(CLASS_NAMES[k]||k)+' is not valid')});
+    var s=draft.subscription;
+    if(!(s.tripDiscount>=0&&s.tripDiscount<=0.5))p.push('Subscription discount must be 0–50%');
+    if(!(s.routeLockFee.oneWay>=0&&s.routeLockFee.bothWay>=0))p.push('Route-Lock fees must be 0 or more');
+    if(!(draft.extendedCab.upTo50Equivalent>0&&draft.extendedCab.perKmAfter50>=0))p.push('Long-trip values are not valid');
+    draft.outstation.forEach(function(o){if(!(o.oneWayPerKm>0&&o.roundTripPerKm>0))p.push('Outstation '+o.vehicle+': rates must be above 0')});
+    return p;
+  }
+  function fare(km,rate){var t=0;draft.slabs.forEach(function(s){t+=rate*Math.max(0,Math.min(km,s.to)-s.from)*s.multiplier});return Math.round(t)}
+  function refresh(){
+    /* mark changed inputs */
+    var a=flatten(loaded);
+    /* preview */
+    var d=draft,head='<tr><th>Vehicle</th>'+d.chartDistances.map(function(k){return '<th>'+k+' km</th>'}).join('')+'</tr>';
+    var rows=d.groups.map(function(g){return g.vehicles.map(function(v){
+      return '<tr><td>'+v.label+'</td>'+d.chartDistances.map(function(k){return '<td>'+money(fare(k,v.rate))+'</td>'}).join('')+'</tr>'}).join('')}).join('');
+    $('preview').innerHTML='<table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table>';
+    /* changed highlight */
+    document.querySelectorAll('.row').forEach(function(r){r.classList.remove('changed')});
+    var ch=changes(),bad=problems();
+    document.querySelectorAll('input[data-bind]').forEach(function(inp){
+      var id=inp.dataset.bind,p=id.split('.'),was,now=num(inp.value);
+      if(p[0]==='rate')was=loaded.groups[+p[1]].vehicles[+p[2]].rate;
+      else if(p[0]==='slab')was=loaded.slabs[+p[1]].multiplier;
+      else if(p[0]==='night')was=loaded.night.flatCharge[p[1]];
+      else if(p[0]==='os1')was=loaded.outstation[+p[1]].oneWayPerKm;
+      else was=loaded.outstation[+p[1]].roundTripPerKm;
+      if(was!==now)inp.closest('.row').classList.add('changed');
+    });
+    var el=$('diff');
+    if(bad.length){el.className='msg bad';el.innerHTML='<b>Fix these before publishing:</b><ul class="diff">'+bad.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+    else if(!ch.length){say(el,'info','No changes yet.')}
+    else{el.className='msg info';el.innerHTML='<b>'+ch.length+' change'+(ch.length>1?'s':'')+' to publish:</b><ul class="diff">'+ch.map(function(c){
+      return '<li>'+c.label+': <span class="old">'+c.pre+c.from+c.post+'</span> → <span class="new">'+c.pre+c.to+c.post+'</span></li>'}).join('')+'</ul>'}
+    $('publish').disabled=!!bad.length||!ch.length;$('reset').disabled=!ch.length;
+  }
+
+  /* ---------- publish ---------- */
+  $('publish').onclick=async function(){
+    if(problems().length)return;
+    var ch=changes(),big=ch.filter(function(c){return c.pre==='₹'&&c.post==='/km'&&c.from>0&&Math.abs(c.to-c.from)/c.from>0.25});
+    var msg='Publish '+ch.length+' change(s) to the live website, fare estimator, app and tariff guide?';
+    if(big.length)msg+='\n\nWARNING: '+big.length+' rate(s) change by more than 25%:\n'+big.map(function(c){return '• '+c.label+': '+c.from+' → '+c.to}).join('\n');
+    if(!window.confirm(msg))return;
+    var b=$('publish');b.disabled=true;say($('pubMsg'),'info','Publishing…');
+    try{
+      draft.version=new Date().toISOString().slice(0,10);
+      var r=await client.from('site_content').upsert({key:'pricing',value:draft},{onConflict:'key'}).select('version,updated_at').single();
+      if(r.error)throw r.error;
+      var check=await P.fetchRemote();   /* read back exactly what the public sees */
+      if(JSON.stringify(check.value)!==JSON.stringify(draft))throw new Error('Saved, but the read-back did not match. Please reload and check.');
+      loaded=clone(draft);
+      $('srcInfo').textContent='Live prices from database · version '+check.version+' · saved '+new Date(check.updatedAt).toLocaleString('en-IN');
+      say($('pubMsg'),'ok','Published as version '+check.version+'. Public pages pick it up the next time they load.');
+      render();loadHistory();
+    }catch(e){say($('pubMsg'),'bad',(e&&e.message)||'Publish failed — nothing was changed on the website.');b.disabled=false}
+  };
+  $('reset').onclick=function(){draft=clone(loaded);render();say($('pubMsg'),'info','Changes discarded.')};
+  $('backup').onclick=function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));
+    a.download='saahirides-pricing-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  };
+
+  /* ---------- history ---------- */
+  async function loadHistory(){
+    var r=await client.from('site_content_history').select('id,version,changed_at,value').eq('key','pricing').order('id',{ascending:false}).limit(10);
+    var el=$('hist');
+    if(r.error){say(el,'info','History is not available yet (run the database setup first).');return}
+    if(!r.data.length){say(el,'info','No saved versions yet.');return}
+    el.className='';el.innerHTML='';
+    r.data.forEach(function(h){
+      var d=document.createElement('div');d.className='hist';
+      var s=document.createElement('span');s.textContent='Version '+h.version+' · '+new Date(h.changed_at).toLocaleString('en-IN');
+      var b=document.createElement('button');b.className='ghost';b.textContent='Load into editor';
+      b.onclick=function(){if(!P.isValid(h.value)){alert('That version is not valid.');return}draft=clone(h.value);render();window.scrollTo({top:0,behavior:'smooth'});say($('pubMsg'),'info','Loaded version '+h.version+' into the editor. Review the changes, then publish to restore it.')};
+      d.appendChild(s);d.appendChild(b);el.appendChild(d);
+    });
+  }
+})();
+</script>
+</body>
+</html>

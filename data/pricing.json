@@ -25,10 +25,10 @@
       { "id": "scooty-ev",         "label": "Scooty EV",         "estimatorLabel": "Scooty EV",         "tier": "Electric two-wheeler", "icon": "🌱", "rate": 16 }
     ]},
     { "id": "auto", "name": "Auto Rickshaw", "icon": "🛺", "class": "auto", "vehicles": [
-      { "id": "auto-standard",   "label": "Auto Rickshaw",  "sawariLabel": "Auto", "estimatorLabel": "Auto Standard",   "tier": "Standard booking",   "rate": 16.5 },
+      { "id": "auto-standard",   "label": "Auto Rickshaw",  "sawariLabel": "Auto", "appName": "Auto Rickshaw", "estimatorLabel": "Auto Standard",   "tier": "Standard booking",   "rate": 16.5 },
       { "id": "auto-express",    "label": "Auto Express",    "estimatorLabel": "Auto Express",    "tier": "Express booking",    "rate": 17.5 },
       { "id": "auto-super-fast", "label": "Auto Super Fast", "estimatorLabel": "Auto Super Fast", "tier": "Super Fast booking", "rate": 19 },
-      { "id": "ev-auto",         "label": "Electric Auto",   "sawariLabel": "EV Auto", "estimatorLabel": "Electric Auto", "tier": "Electric three-wheeler", "icon": "⚡", "rate": 19 }
+      { "id": "ev-auto",         "label": "Electric Auto",   "sawariLabel": "EV Auto", "appName": "Electric Auto Rickshaw", "estimatorLabel": "Electric Auto", "tier": "Electric three-wheeler", "icon": "⚡", "rate": 19 }
     ]},
     { "id": "noac", "name": "Non-AC Cab", "icon": "🚘", "class": "noac-cab", "vehicles": [
       { "id": "non-ac-standard",   "label": "Non-AC Cab",       "estimatorLabel": "Non-AC Cab Standard",   "tier": "Standard booking",   "rate": 19.5 },
