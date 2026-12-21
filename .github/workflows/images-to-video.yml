@@ -1,0 +1,35 @@
+name: Convert Pictures to Video
+
+on:
+  push:
+    paths:
+      - 'video-frames/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Convert images to MP4 slideshow
+        run: |
+          mkdir -p output
+          ffmpeg -y -framerate 1/3 -pattern_type glob -i 'video-frames/*.jpg' \
+            -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p" \
+            -r 30 output/saahirides-promo.mp4
+
+      - name: Commit generated video back to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add output/saahirides-promo.mp4
+          git commit -m "Generate promo video from images" || exit 0
+          git push
