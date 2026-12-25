@@ -771,22 +771,21 @@ img{height:auto}
   }
 </style>
 
-<script>
+<<script>
   async function loadSaahiNews() {
     const tickerEl = document.getElementById('saahi-ticker-content');
-    // Pulls live India & Hyderabad headlines automatically via free RSS2JSON bridge
-    const rssUrl = encodeURIComponent('https://google.com');
+    const feed = 'https://google.com';
+    const endpoint = 'https://rss2json.com' + encodeURIComponent(feed);
     try {
-      const res = await fetch(`https://rss2json.com{rssUrl}`);
+      const res = await fetch(endpoint);
       const data = await res.json();
-      if (data.status === 'ok' && data.items.length > 0) {
-        const headlines = data.items.slice(0, 8).map(item => 
+      if (data.status === 'ok' && data.items && data.items.length > 0) {
+        const headlines = data.items.slice(0, 8).map(item =>
           `<span style="color: #FFE27A; font-weight: 600;">★ UPDATE:</span> ${item.title}`
         ).join(' &nbsp;&nbsp;|&nbsp;&nbsp; ');
         tickerEl.innerHTML = headlines;
       }
     } catch (e) {
-      // Fallback message if offline or rate-limited
       tickerEl.innerHTML = `<span style="color: #FFE27A; font-weight: 600;">★ SAAHIRIDES:</span> SafeRide @ SaahiPrice — Zero Surge Pricing Across Hyderabad &amp; Telangana`;
     }
   }
