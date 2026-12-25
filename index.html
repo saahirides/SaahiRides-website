@@ -2224,42 +2224,86 @@ body.sos-dialog-open{overflow:hidden}
     if(h)h.scrollIntoView({behavior:'smooth'});
   };
 
-  async function verifyMobile(inputId,statusId){
-    const raw=document.getElementById(inputId)?.value||'';
-    const statusEl=document.getElementById(statusId);
-    const clean=raw.replace(/\D/g,'');
-    if(clean.length!==10){
-      statusEl.style.color='#fca5a5';
-      statusEl.textContent='Please enter a valid 10-digit registered mobile number.';
+    // TIER 1: Founder, Core Team & Regional Office Admins (Instant Unrestricted Access)
+  const SAAHI_PRIORITY_ADMINS = {
+    '9347946026': 'Founder / Hyderabad Core HQ',
+    // Add Telangana, Andhra Pradesh & Karnataka Regional Admin 10-digit numbers below:
+    // '9876543210': 'Telangana Regional Admin',
+    // '9876543211': 'Andhra Pradesh Regional Admin',
+    // '9876543212': 'Karnataka Regional Admin',
+  };
+
+  async function verifyMobile(inputId, statusId) {
+    const raw = document.getElementById(inputId)?.value || '';
+    const statusEl = document.getElementById(statusId);
+    const clean = raw.replace(/\D/g, '').slice(-10);
+
+    if (clean.length !== 10) {
+      statusEl.style.color = '#fca5a5';
+      statusEl.textContent = 'Please enter a valid 10-digit registered mobile number.';
       return;
     }
-    statusEl.style.color='#ffe27a';
-    statusEl.textContent='Verifying against SaahiRides Supabase records…';
-    try{
-      const res=await fetch('https://supabase.co',{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'apikey':SUPABASE_ANON_KEY,
-          'Authorization':'Bearer '+SUPABASE_ANON_KEY
-        },
-        body:JSON.stringify({p_phone:clean})
-      });
-      const data=await res.json();
-      if(data&&data.is_registered===true){
-        sessionStorage.setItem('sr_verified_mobile',clean);
-        applyLockState();
-        document.getElementById('srTopGateStatus').style.color='#6ee7b7';
-        document.getElementById('srTopGateStatus').textContent='✓ Verified (+91 '+clean+') — Complete page & portals unlocked!';
-      }else{
-        statusEl.style.color='#fca5a5';
-        statusEl.textContent='⛔ Number +91 '+clean+' is not verified in Supabase. Register for your state below (24-hr KYC window).';
+
+    // 1. TIER 1 CHECK: Instant full access for Founder, Team & Regional Admins
+    if (SAAHI_PRIORITY_ADMINS[clean]) {
+      const roleLabel = SAAHI_PRIORITY_ADMINS[clean];
+      sessionStorage.setItem('sr_verified_mobile', clean);
+      sessionStorage.setItem('sr_verified_role', roleLabel);
+      localStorage.setItem('sr_verified_mobile', clean);
+      applyLockState();
+      const topStatus = document.getElementById('srTopGateStatus');
+      if (topStatus) {
+        topStatus.style.color = '#6ee7b7';
+        topStatus.textContent = `✓ ${roleLabel} (+91 ${clean}) — Full Access Unlocked!`;
       }
-    }catch{
-      statusEl.style.color='#fca5a5';
-      statusEl.textContent='⛔ Verification failed. Complete page remains locked beyond the first 2 guest sections.';
+      return;
+    }
+
+    // 2. TIER 2 CHECK: Registered Users in Supabase
+    statusEl.style.color = '#ffe27a';
+    statusEl.textContent = 'Verifying against SaahiRides Supabase records…';
+
+    // ⚠️ Replace YOUR_PROJECT_ID and YOUR_RPC_NAME with your actual Supabase URL & RPC function
+    const SUPABASE_RPC_URL = 'https://YOUR_PROJECT_ID.supabase.co/rest/v1/rpc/check_registered_phone';
+
+    try {
+      const res = await fetch(SUPABASE_RPC_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ p_phone: clean })
+      });
+      const data = await res.json();
+
+      // Handles boolean true, { is_registered: true }, or array with rows
+      const isVerified =
+        data === true ||
+        (data && data.is_registered === true) ||
+        (Array.isArray(data) && data.length > 0);
+
+      if (isVerified) {
+        sessionStorage.setItem('sr_verified_mobile', clean);
+        localStorage.setItem('sr_verified_mobile', clean);
+        applyLockState();
+        const topStatus = document.getElementById('srTopGateStatus');
+        if (topStatus) {
+          topStatus.style.color = '#6ee7b7';
+          topStatus.textContent = '✓ Verified (+91 ' + clean + ') — Complete page & portals unlocked!';
+        }
+      } else {
+        // 3. TIER 3: General Unregistered Public stays restricted
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = '⛔ Number +91 ' + clean + ' is not registered in Supabase. Register for your state below (24-hr KYC window).';
+      }
+    } catch (err) {
+      statusEl.style.color = '#fca5a5';
+      statusEl.textContent = '⛔ Verification service unreachable. Complete page remains locked beyond the first 2 guest sections.';
     }
   }
+
 
   document.getElementById('srTopVerifyBtn').onclick=()=>verifyMobile('srTopMobileInput','srTopGateStatus');
   document.getElementById('srWallVerifyBtn').onclick=()=>verifyMobile('srWallMobileInput','srWallStatus');
