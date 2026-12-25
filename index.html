@@ -747,19 +747,37 @@ img{height:auto}
       </details>
     </div>
   </nav>
+<!-- SaahiRides Live News Ticker (Rounded Card Style - Dec 25, 2026) -->
+<div id="saahi-news-ticker" style="background: #06122E; border: 1px solid #D4AF37; border-radius: 10px; margin: 14px 0; color: #FFFFFF; font-family: system-ui, -apple-system, sans-serif; display: flex; align-items: center; overflow: hidden; height: 42px; width: 100%; box-sizing: border-box; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);">
+  
+  <!-- Static Badge -->
+  <div style="background: linear-gradient(135deg, #D4AF37, #FFE27A); color: #06122E; font-weight: 800; font-size: 11.5px; letter-spacing: 0.6px; padding: 0 14px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; box-shadow: 4px 0 10px rgba(0,0,0,0.45);">
+    LIVE NEWS
+  </div>
 
-  <style id="saahi-flash-news-styles">
-  .saahi-flash-news{display:flex;align-items:center;gap:0;overflow:hidden;background:#10284d;border-bottom:1px solid rgba(255,215,0,.35);min-height:42px;color:#fff}
-  .saahi-flash-news-label{flex:0 0 auto;background:#D4AF37;color:#06122E;padding:10px 14px;font-size:11px;font-weight:950;letter-spacing:1px;text-transform:uppercase}
-  .saahi-flash-news-track{min-width:0;overflow:hidden;white-space:nowrap;flex:1}
-  .saahi-flash-news-track span{display:inline-block;padding-left:100%;animation:saahiFlashNewsScroll 30s linear infinite;font-size:13px;font-weight:750;letter-spacing:.15px}
-  .saahi-flash-news-track a{color:#FFE27A;text-decoration:underline;text-underline-offset:3px}
-  .saahi-flash-news:hover .saahi-flash-news-track span,.saahi-flash-news:focus-within .saahi-flash-news-track span{animation-play-state:paused}
-  @keyframes saahiFlashNewsScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-  @media(prefers-reduced-motion:reduce){.saahi-flash-news-track span{padding-left:12px;animation:none;white-space:normal}.saahi-flash-news-track{white-space:normal;padding:7px 10px}}
-  </style>
+  <!-- Scrolling Container -->
+  <div style="flex: 1; overflow: hidden; white-space: nowrap; position: relative; display: flex; align-items: center;">
+    <div class="saahi-ticker-move" style="display: inline-block; padding-left: 100%; animation: saahiTickerScroll 35s linear infinite; font-size: 13px; color: #F8FAFC;">
+      <span style="color: #FFE27A; font-weight: 600;">★ NATIONAL:</span> MeitY releases draft Online Safety consultation paper on deepfakes &amp; bots &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span style="color: #FFE27A; font-weight: 600;">★ TELANGANA:</span> Rural job guarantee expanded to 175 days in drought-hit areas &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span style="color: #FFE27A; font-weight: 600;">★ HYDERABAD:</span> 39th National Book Fair opens today at NTR Stadium (2 PM) &amp; Santopia 2026 at HITEX &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span style="color: #FFE27A; font-weight: 600;">★ BUSINESS:</span> NSE, BSE &amp; MCX closed today for Christmas holiday &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span style="color: #FFE27A; font-weight: 600;">★ SPORTS:</span> India clinches T20I series 2-0 against Sri Lanka; Ishan Kishan sets annual T20I run record
+    </div>
+  </div>
 
+</div>
 
+<style>
+  @keyframes saahiTickerScroll {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+  #saahi-news-ticker:hover .saahi-ticker-move {
+    animation-play-state: paused;
+  }
+</style>
+ 
   <header class="hero landing-hero" id="home">
     <div class="hero-copy">
       <div class="hero-mark">Welcome to SaahiRides</div>
@@ -1225,7 +1243,7 @@ img{height:auto}
       <h2 id="offers-heading">Special Offers &amp; Referral Rewards</h2>
       <p>5% off subscriptions, 5% off first-month on-demand rides, two-part referral rewards and 6% off tours for the first 100 customers.</p>
     </div>
-    <div class="offers-announcements-grid">
+    <div 
       <article class="offer-feature-card">
         <span class="offer-card-label">New Offers Page</span>
         <h3>November Savings Are Here</h3>
